@@ -14,7 +14,7 @@ services:
       retries: 20
 
   db:
-    image: postgis/postgis:18-3.6-alpine@sha256:c53a483fc274072dfa02cd491efa79f3c8ae0a10774a0ece6c9c53b6a632cdef
+    image: postgis/postgis:18-3.7-alpine@sha256:29683424ed4fc0709c12d3f5057caaff59df154a5a7d51c57be20e4775e4500b
     shm_size: 1G
     environment:
       POSTGRES_USER: postgres
