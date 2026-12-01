@@ -1,5 +1,8 @@
 # Directory Update Log
 
+## 2026-12-01
+* **Update**: phone check of the nightly ([owner checks](owner-checks.md), issue 3): Travel Log (Nightly) 0.3.0~dev.20261130.0da3630 installs from the `nexumia` remote, starts at 360×720 with the demo recordings and is marked for Phosh's mobile app grid. The other phone items need the owner's server or account, a walk, the location portal and the owner's session (a private test bus has neither), or a busy month of real data, and stay open.
+
 ## 2026-11-22
 * **Update**: phosh-toolkit v0.8.1 (`1910057`): manifest module, `toolkit/` submodule and the three reusable workflows pinned to it (`@<sha> # v0.8.1`, no longer `@main`). "Report a Problem…" ([toolkit feedback](../../phosh-toolkit/docs/feedback.md)) in the main menu next to About: `feedback.install()` in `vestigia/main.py` with the app's own keyring (memory in tests and demo mode) and HTTP client; the About dialog's issue link is the filled bug form. Tests: action, menu position, issue URL. Nothing else of the v0.8.1 security notes applies: the app has no proxy login or mutual TLS.
 * **Update**: [Roadmap](roadmap.md) and [features](features.md): M5 extras (hexagons, photos, family) and the backlog (notes, editing points, Traccar uploads) closed as not planned, with the reason; M1's sidebar wording follows what was built.
