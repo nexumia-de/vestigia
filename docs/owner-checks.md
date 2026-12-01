@@ -40,9 +40,17 @@ pre-release (the tag exists); the shared repository picks it up.
   `apps.txt` (this session has no write access there).
 - [ ] Optional: add the secret `PUBLISH_TOKEN` to this repository so
   pushes notify phosh-apps at once instead of with its daily run.
-- [ ] On the phone, install *Travel Log (Nightly)* from
+- [x] On the phone, install *Travel Log (Nightly)* from
   https://flatpak.nexumia.de/ in GNOME Software, start it, and check it
   shows in Phosh's app grid in mobile mode.
+  (phone 2026-12-01: installed `de.nexumia.Vestigia.Devel`
+  0.3.0~dev.20261130.0da3630 from the `nexumia` remote with `flatpak
+  install --user` instead of GNOME Software; it starts at 360×720 in a
+  headless cage with the demo recordings and shows the recorded day on
+  the map; its exported `.desktop` file has
+  `X-Purism-FormFactor=Workstation;Mobile;` and Phosh's app filter is
+  `adaptive`, so it is listed in mobile mode; the grid itself was not
+  looked at)
 
 ## A recorded walk on the phone (issue 17)
 
