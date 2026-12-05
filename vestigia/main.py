@@ -9,7 +9,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from vestigia import (APP_ID, NAME, NIGHTLY, REPO_URL,  # noqa: E402
-                      SUPPORT_URL, VERSION_LABEL)
+                      SUPPORT_URL, USER_AGENT, VERSION_LABEL)
 
 log = logging.getLogger("vestigia")
 REPO = "nexumia-de/vestigia"
@@ -72,12 +72,13 @@ class Application(Adw.Application):
         self.keeper = Keeper(self, self.tracker)
         # "Report a Problem…" (phosh-toolkit docs/feedback.md). The token
         # goes to the app's own keyring, which tests and demo mode keep in
-        # memory; demo mode's recorded HTTP stand-in must not send it.
-        from phosh_toolkit import feedback
+        # memory. It has its own HTTP client: the account's one presents
+        # the client certificate for the Dawarich server.
+        from phosh_toolkit import feedback, http
         feedback.install(self, repo=REPO, app_name=NAME,
                          version=VERSION_LABEL,
                          keyring=self.account.secrets.keyring,
-                         client=None if demo.enabled() else self.account.http)
+                         client=http.Client(USER_AGENT))
 
     def do_command_line(self, command_line):
         if command_line.get_options_dict().contains("background"):

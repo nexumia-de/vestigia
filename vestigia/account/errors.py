@@ -13,6 +13,9 @@ def describe(error):
             return "The server rejected the API key"
         if error.kind == "server" and error.status == 404:
             return "No Dawarich server answers at this address"
+        if error.kind == "certificate-required":
+            return ("The server asks for a client certificate. Choose yours "
+                    "under Client Certificate.")
         if error.kind in ("tls", TOO_OLD):
             return str(error)
         return str(error)

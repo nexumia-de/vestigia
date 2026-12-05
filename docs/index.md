@@ -18,6 +18,7 @@ Change history is in [log.md](log.md).
 
 * [Dawarich API](dawarich-api.md) - Endpoints for login, history, tracking settings and uploads; verified in the source and recorded from a local 1.18.1 server.
 * [Tracking](tracking.md) - Location portal, filter, SQLite store, uploader with standard protocols, GPX export; open problems of background operation on Phosh.
+* [Client certificate](client-certificate.md) - Mutual TLS for a server behind a proxy: where the certificate and its password are kept, which requests carry it, what is not covered.
 * [Visual design](design.md) - Stock libadwaita with the track-violet accent and why, the screens, the review checklist.
 
 # Development

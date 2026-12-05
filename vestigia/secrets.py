@@ -6,7 +6,7 @@ locked or missing; `persistent` tells the UI so it can say the key is
 lost when the app closes."""
 import os
 
-from phosh_toolkit.keyring import Keyring
+from phosh_toolkit.keyring import CERTIFICATE_PASSWORD, Keyring
 
 from vestigia import APP_ID
 
@@ -21,7 +21,8 @@ class Secrets:
     def __init__(self, keyring=None):
         self.keyring = keyring or Keyring(
             APP_ID, {API_KEY: "Travel Log: Dawarich API key",
-                     TARGET_SECRET: "Travel Log: upload target password"},
+                     TARGET_SECRET: "Travel Log: upload target password",
+                     CERTIFICATE_PASSWORD: "Travel Log: client certificate password"},
             MEMORY_ENV)
 
     def api_key(self):

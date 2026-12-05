@@ -1,8 +1,10 @@
-"""The account: server address (settings), API key (keyring) and the
-HTTP client every request goes through. No GTK."""
+"""The account: server address (settings), API key (keyring), the client
+certificate for a server behind mutual TLS and the HTTP client every
+request goes through. No GTK."""
 from phosh_toolkit.http import Client
 
 from vestigia import USER_AGENT
+from vestigia.account.certificate import ClientCertificate
 from vestigia.api.client import Dawarich
 
 
@@ -11,6 +13,11 @@ class Account:
         self.settings_store = settings_store
         self.secrets = secrets
         self.http = http or Client(USER_AGENT)
+        self.certificate = ClientCertificate(settings_store, secrets.keyring,
+                                             self.http)
+        # What is wrong with the saved certificate shows in the
+        # preferences (CertificateGroup).
+        self.certificate.load()
         self.email = ""
 
     @property

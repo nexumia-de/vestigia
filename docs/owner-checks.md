@@ -30,6 +30,15 @@ the concept file named in the item.
   accuracy and track break (open question 4 in
   [Dawarich API](dawarich-api.md)).
 
+## Client certificate on the phone (issue 51)
+
+- [ ] With the nightly and a copy of the `.p12` you use for Ephyra and
+  Nauta: on the setup page choose it, enter its password, log in with
+  your Dawarich account behind the proxy, then record a short track and
+  upload it. Open Preferences → General and check the certificate row
+  names your certificate. Results and problems into
+  [client certificate](client-certificate.md).
+
 ## Nightly builds on the phone (issue 3)
 
 The workflow side is in place: `.github/workflows/flatpak.yml` builds

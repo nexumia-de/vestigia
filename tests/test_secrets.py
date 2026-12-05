@@ -52,4 +52,4 @@ def test_settings_file_holds_no_key(tmp_path):
     store = settings.Store(path)
     store.save(settings.Settings(server_url="https://dawarich.example.org"))
     data = json.loads(path.read_text())
-    assert set(data["account"]) == {"style", "server_url"}
+    assert set(data["account"]) == {"style", "server_url", "certificate"}

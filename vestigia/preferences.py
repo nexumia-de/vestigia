@@ -1,7 +1,10 @@
-"""Preferences: the account (who is connected, log out), the style
-(Follow System, Light, Dark) and the tracking settings."""
+"""Preferences: the account (who is connected, log out) with its client
+certificate, the style (Follow System, Light, Dark) and the tracking
+settings."""
 from gi.repository import Adw, Gtk
 from phosh_toolkit.style import style_row
+
+from vestigia.account.certificate_group import CertificateGroup
 
 
 class PreferencesDialog(Adw.PreferencesDialog):
@@ -11,6 +14,10 @@ class PreferencesDialog(Adw.PreferencesDialog):
         page = Adw.PreferencesPage(title="General",
                                    icon_name="preferences-system-symbolic")
         page.add(self._account_group())
+        if window.account.configured:
+            self.certificate_group = CertificateGroup(
+                window, window.account.certificate, self._on_certificate)
+            page.add(self.certificate_group)
         appearance = Adw.PreferencesGroup(title="Appearance")
         self.style_row = style_row(window.settings.style, self._on_style)
         appearance.add(self.style_row)
@@ -38,6 +45,12 @@ class PreferencesDialog(Adw.PreferencesDialog):
         self.log_out_button.connect("clicked", self._on_log_out)
         self.account_row.add_suffix(self.log_out_button)
         return group
+
+    def _on_certificate(self, message):
+        """The certificate changed: the day is fetched again with it."""
+        self.window.toast(message)
+        if self.window.history is not None:
+            self.window.history.load()
 
     def _on_log_out(self, *_):
         self.close()

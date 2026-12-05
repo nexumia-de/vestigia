@@ -1,8 +1,10 @@
-"""First-run page: server address, then log in with e-mail and password
+"""First-run page: server address, an optional client certificate for a
+server behind mutual TLS, then log in with e-mail and password
 (two-factor code on a pushed page) or paste the API key. The form
 scrolls for the on-screen keyboard; no field is focused when it opens."""
 from gi.repository import Adw, GLib, Gtk
-from phosh_toolkit import tasks
+from phosh_toolkit import tasks, tls
+from vestigia.account.certificate_group import CertificateGroup
 from vestigia.account.errors import describe
 from vestigia.account.otp_page import OtpPage
 from vestigia.api.client import normalize_url
@@ -29,6 +31,8 @@ class SetupPage(Adw.NavigationPage):
         self.url_row.set_input_purpose(Gtk.InputPurpose.URL)
         server.add(self.url_row)
         page.add(server)
+        self.certificate = CertificateGroup(window, self.account.certificate)
+        page.add(self.certificate)
 
         login = Adw.PreferencesGroup(
             title="Log In", description="With the e-mail address and password "
@@ -81,9 +85,20 @@ class SetupPage(Adw.NavigationPage):
             self.show_error(str(error))
             return None
 
+    def _present_certificate(self):
+        """The HTTP client uses the chosen certificate from now on; False
+        (the group shows why) if it can't be read."""
+        try:
+            self.certificate.present()
+        except (OSError, tls.CertificateError) as error:
+            self.show_error(str(error))
+            return False
+        return True
+
     def busy(self, busy):
         for widget in (self.login_button, self.key_button, self.url_row,
-                       self.email_row, self.password_row, self.key_row):
+                       self.email_row, self.password_row, self.key_row,
+                       self.certificate):
             widget.set_sensitive(not busy)
 
     def show_error(self, message):
@@ -98,6 +113,8 @@ class SetupPage(Adw.NavigationPage):
             return
         if not email or not password:
             self.show_error("Enter your e-mail address and password")
+            return
+        if not self._present_certificate():
             return
         client = self.account.client(server, api_key="")
 
@@ -125,6 +142,8 @@ class SetupPage(Adw.NavigationPage):
         if not key:
             self.show_error("Paste the API key from your account page")
             return
+        if not self._present_certificate():
+            return
         self.verify(server, key, check_version=True)
 
     def verify(self, server, key, check_version=False):
@@ -143,6 +162,11 @@ class SetupPage(Adw.NavigationPage):
                 return
             self.password_row.set_text("")
             self.key_row.set_text("")
+            try:
+                self.certificate.commit()
+            except (OSError, tls.CertificateError) as error:
+                self.show_error(str(error))
+                return
             persistent = self.account.save(server, key, user.get("email", ""))
             self.window.connected(persistent)
 
