@@ -1,8 +1,8 @@
 """Demo data: with VESTIGIA_DEMO_DATA=<directory of recorded answers>
 (tests/data/dawarich/) the app talks to vestigia.api.recorded instead of
 a server and opens the recorded day. For store screenshots
-(release.toml) and trying the app; never touches the real settings or
-keyring. No GTK."""
+(release.toml) and trying the app; never touches the real settings,
+keyring or client certificate. No GTK."""
 import os
 from datetime import date
 
@@ -21,9 +21,12 @@ def enabled():
 def account():
     """(Account, first day) for demo mode."""
     os.environ[secrets.MEMORY_ENV] = "memory"
-    store = settings.Store(settings.app_dir("cache", "vestigia") / "demo" /
-                           "settings.json")
+    folder = settings.app_dir("cache", "vestigia") / "demo"
+    store = settings.Store(folder / "settings.json")
     http = recorded.RecordedHttp(os.environ[ENV])
-    result = Account(store, secrets.Secrets(), http)
+    # Its own certificate file: Preferences must not replace or remove
+    # the real one.
+    result = Account(store, secrets.Secrets(), http,
+                     certificate_path=folder / "client-certificate")
     result.save(SERVER, recorded.KEY, "demo@vestigia.test")
     return result, date.fromisoformat(recorded.DAY)

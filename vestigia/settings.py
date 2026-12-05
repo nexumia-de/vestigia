@@ -13,6 +13,9 @@ class Settings:
     # Base URL of the Dawarich server, e.g. "https://dawarich.example.org";
     # empty until the account is set up.
     server_url: str = ""
+    # A client certificate for the server is saved
+    # (vestigia/account/certificate.py).
+    certificate: bool = False
 
 
 def config_dir():

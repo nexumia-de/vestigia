@@ -533,3 +533,86 @@ def test_week_month_and_calendar_marks(app):
     run_until(lambda: page.bar.calendar.get_day_is_marked(21))
     assert not page.bar.calendar.get_day_is_marked(20)
     window.destroy()
+
+
+def mtls_account(trust):
+    """An account with the real HTTP client, trusting the test CA."""
+    from phosh_toolkit.http import Client
+
+    from vestigia import USER_AGENT
+    http = Client(USER_AGENT)
+    http.tls_database = trust
+    return Account(settings.Store(), secrets.Secrets(), http)
+
+
+def test_setup_asks_for_the_client_certificate(app, trust, mtls_server):
+    from vestigia.window import Window
+    window = Window(app, mtls_account(trust))
+    window.present()
+    page = window.nav.get_visible_page()
+    page.url_row.set_text(mtls_server.url)
+    page.key_row.set_text("good-key")
+    page.key_button.emit("clicked")
+    run_until(lambda: page.banner.get_revealed())
+    assert "Client Certificate" in page.banner.get_title()
+    assert not window.account.configured
+    window.destroy()
+
+
+def test_setup_with_the_client_certificate(app, trust, mtls_server, pki):
+    from phosh_toolkit.testing import P12_PASSWORD
+
+    from vestigia.window import Window
+    window = Window(app, mtls_account(trust))
+    window.present()
+    page = window.nav.get_visible_page()
+    assert not page.certificate.password.get_visible()
+    page.certificate.choose_data((pki / "client.p12").read_bytes(), "client.p12")
+    assert page.certificate.password.get_visible()
+    page.url_row.set_text(mtls_server.url)
+    page.key_row.set_text("good-key")
+    # A wrong password stops before any request and saves nothing.
+    page.certificate.password.set_text("wrong")
+    page.key_button.emit("clicked")
+    assert "Wrong password" in page.banner.get_title()
+    assert not mtls_server.requests and not window.account.certificate.saved
+    page.certificate.password.set_text(P12_PASSWORD)
+    page.key_button.emit("clicked")
+    run_until(lambda: window.account.configured)
+    assert window.account.certificate.saved
+    assert window.account.email == "robin@example.org"
+    assert "Robin's phone" in page.certificate.row.get_subtitle()
+    window.destroy()
+
+
+def test_preferences_change_the_client_certificate(app, trust, mtls_server, pki):
+    from phosh_toolkit.testing import P12_PASSWORD
+
+    from vestigia.preferences import PreferencesDialog
+    from vestigia.window import Window
+    account = mtls_account(trust)
+    account.save(mtls_server.url, "good-key", "robin@example.org")
+    window = Window(app, account)
+    window.present()
+    dialog = PreferencesDialog(window)
+    dialog.present(window)
+    group = dialog.certificate_group
+    assert not group.apply_button.get_visible() and not account.certificate.saved
+    group.choose_data((pki / "client.p12").read_bytes(), "client.p12")
+    assert group.apply_button.get_visible()
+    group.password.set_text(P12_PASSWORD)
+    group.apply_button.emit("clicked")
+    assert account.certificate.saved and not group.apply_button.get_visible()
+    assert account.client().health() == "1.18.1"
+    toasts = []
+    dialog.add_toast = toasts.append
+    group.remove_button.emit("clicked")
+    assert not account.certificate.saved and account.http.certificate is None
+    # Undo, not confirm: the toast brings the certificate back.
+    assert toasts[-1].get_title() == "Certificate removed"
+    toasts[-1].emit("button-clicked")
+    assert account.certificate.saved and account.http.certificate is not None
+    assert "Robin's phone" in group.row.get_subtitle()
+    assert account.client().health() == "1.18.1"
+    dialog.close()
+    window.destroy()

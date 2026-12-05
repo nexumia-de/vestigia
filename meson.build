@@ -16,6 +16,8 @@ python.install_sources(
   'vestigia/__init__.py',
   'vestigia/__main__.py',
   'vestigia/account/__init__.py',
+  'vestigia/account/certificate.py',
+  'vestigia/account/certificate_group.py',
   'vestigia/account/errors.py',
   'vestigia/account/otp_page.py',
   'vestigia/account/setup_page.py',

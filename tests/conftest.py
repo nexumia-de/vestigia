@@ -1,6 +1,9 @@
 """Shared fixtures: private XDG directories and no map tiles for every
 test."""
+import json
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -16,3 +19,61 @@ def xdg(tmp_path, monkeypatch):
         monkeypatch.setenv(name, str(tmp_path / name.lower()))
     # No map tiles from the network in tests.
     monkeypatch.setenv("VESTIGIA_TILES", "off")
+
+
+class _Dawarich(BaseHTTPRequestHandler):
+    """The few answers of a Dawarich server that setup needs."""
+
+    def do_GET(self):
+        self.server.requests.append(self.path)
+        if self.path == "/api/v1/health":
+            body, headers = b'{"status":"ok"}', {"X-Dawarich-Version": "1.18.1"}
+        elif self.headers.get("Authorization") == "Bearer good-key":
+            user = {"user": {"email": "robin@example.org"}}
+            body = json.dumps(user if self.path == "/api/v1/users/me" else {}).encode()
+            headers = {}
+        else:
+            self.send_error(401)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        for name, value in headers.items():
+            self.send_header(name, value)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+@pytest.fixture(scope="session")
+def pki(tmp_path_factory):
+    """CA, server certificate for 127.0.0.1 and the client certificate as
+    PEM and PKCS #12 (password phosh_toolkit.testing.P12_PASSWORD)."""
+    from phosh_toolkit.testing import make_pki
+    return make_pki(tmp_path_factory.mktemp("pki"))
+
+
+@pytest.fixture
+def trust(pki):
+    """A Gio.TlsDatabase that trusts the test CA."""
+    from gi.repository import Gio
+    return Gio.TlsFileDatabase.new(str(pki / "ca.pem"))
+
+
+@pytest.fixture
+def mtls_server(pki):
+    """A Dawarich stand-in on https://127.0.0.1:<port> that requires a
+    client certificate signed by the test CA; `requests` lists the paths
+    it answered."""
+    from phosh_toolkit.testing import server_context
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), _Dawarich)
+    httpd.daemon_threads = True
+    httpd.requests = []
+    httpd.socket = server_context(pki).wrap_socket(httpd.socket, server_side=True)
+    httpd.url = "https://127.0.0.1:%d" % httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield httpd
+    httpd.shutdown()
+    httpd.server_close()
