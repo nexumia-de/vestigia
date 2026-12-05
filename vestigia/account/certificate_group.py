@@ -11,8 +11,9 @@ NONE = "None"
 
 class CertificateGroup(Adw.PreferencesGroup):
     """`on_apply(message)` is for the preferences: with it the group has
-    a button that saves a chosen file and removes act at once; `message`
-    is a sentence for a toast or an error."""
+    a button that saves a chosen file and removes act at once;
+    `on_apply(message, undo=None)` gets a sentence for a toast or an
+    error and, after a remove, the function that undoes it."""
 
     def __init__(self, window, certificate, on_apply=None):
         super().__init__(
@@ -101,8 +102,24 @@ class CertificateGroup(Adw.PreferencesGroup):
         self.password.set_text("")
         self._refresh()
         if self.on_apply:
-            self.commit()
-            self.on_apply("Certificate removed")
+            try:
+                saved = self.certificate.remove()
+            except OSError as error:
+                self.keep = self.certificate.saved
+                self.show_error(str(error))
+                return
+            undo = None if saved is None else lambda: self._restore(saved)
+            self.on_apply("Certificate removed", undo)
+
+    def _restore(self, saved):
+        """Undo of the remove button in the preferences."""
+        try:
+            self.certificate.restore(saved)
+        except OSError as error:
+            self.on_apply(str(error))
+            return
+        self.keep = True
+        self._refresh()
 
     def _on_apply(self, *_):
         try:

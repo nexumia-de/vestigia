@@ -106,3 +106,33 @@ def test_log_out_keeps_the_certificate(make_account, pki):
     account.save("https://dawarich.example.org", "good-key")
     account.log_out()
     assert account.certificate.saved and account.http.certificate is not None
+
+
+def test_undo_of_remove_brings_it_back(make_account, mtls_server, pki):
+    account = make_account()
+    account.certificate.save(p12(pki), P12_PASSWORD)
+    saved = account.certificate.remove()
+    account.certificate.restore(saved)
+    assert account.certificate.saved
+    assert account.secrets.keyring.lookup("certificate-password") == P12_PASSWORD
+    assert make_account().client(mtls_server.url).health() == "1.18.1"
+
+
+def test_remove_of_an_unusable_certificate_has_no_undo(make_account, pki):
+    account = make_account()
+    account.certificate.save(p12(pki), P12_PASSWORD)
+    account.certificate.file.path.unlink()
+    assert account.certificate.remove() is None
+    assert not account.certificate.saved
+
+
+def test_demo_mode_keeps_the_real_certificate(make_account, pki, monkeypatch, tmp_path):
+    from vestigia import demo
+    account = make_account()
+    account.certificate.save(p12(pki), P12_PASSWORD)
+    real = account.certificate.file.path
+    monkeypatch.setenv(demo.ENV, str(tmp_path))
+    shown, _ = demo.account()
+    assert shown.certificate.file.path != real
+    shown.certificate.remove()
+    assert real.exists()

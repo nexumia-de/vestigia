@@ -4,7 +4,7 @@ title: Client certificate (mutual TLS)
 description: How Travel Log reaches a Dawarich server, or an upload target, behind a proxy that asks for a client certificate - where the certificate and its password are kept, which requests carry it, and what is not covered.
 tags: [mtls, tls, client-certificate, keyring, security, account]
 resource: ../vestigia/account/certificate.py
-generated: { by: claude-code/2.1.330, at: 2026-12-05T12:00:00Z }
+generated: { by: claude-code/2.1.330, at: 2026-12-05T18:30:00Z }
 sources:
   - id: toolkit-mtls
     title: phosh-toolkit, Shared connection and playback, "Mutual TLS"
@@ -29,7 +29,9 @@ error kinds are the same.
 - **Storage** (`vestigia/account/certificate.py`): a private copy
   (mode 600) in `$XDG_DATA_HOME/vestigia/client-certificate`; the PKCS #12
   password in the keyring under `certificate-password`; the settings file
-  only holds the flag `certificate`. Nothing is saved before the file
+  only holds the flag `certificate`. Demo mode keeps its own copy next to
+  its settings in the cache, so it never replaces or removes the real
+  one. Nothing is saved before the file
   has been read with its password; a wrong password shows "Wrong
   password" and changes nothing.
 - **Setup**: the page lets the HTTP client present the chosen file before
@@ -37,9 +39,9 @@ error kinds are the same.
   mutual TLS can be set up at all. The file is saved only after the
   account was verified.
 - **Preferences**: "Use Certificate" saves a newly chosen file, the bin
-  button removes the saved one at once (the original file is still
-  where the user keeps it, so there is no Undo). The day is fetched again
-  afterwards.
+  button removes the saved one at once and the dialog's toast offers
+  Undo (file and password are kept in memory until then). The day is
+  fetched again afterwards.
 - **Errors**: a server that wants a certificate and gets none ends as
   `certificate-required`; the banner or the state page says "The server
   asks for a client certificate. Choose yours under Client Certificate."

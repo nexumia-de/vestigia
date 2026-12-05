@@ -2,6 +2,7 @@
 
 ## 2026-12-05
 * **Update**: Client certificate for mutual TLS (#51): a "Client Certificate" group on the setup page and in Preferences → General (PKCS #12 or PEM, private copy, password in the keyring) and the shared `phosh_toolkit.http.Client` presenting it, as in Ephyra and Nauta. "Report a Problem…" now has its own HTTP client so GitHub never sees the certificate. See [client certificate](client-certificate.md); the 2026-11-22 remark that the app has no mutual TLS is obsolete.
+* **Update**: Review of #53: removing the certificate in Preferences now offers Undo in the dialog's toast (rule "Undo, not confirm"), a failed remove shows its error, and demo mode keeps its own certificate file instead of the real one in `$XDG_DATA_HOME/vestigia/`.
 
 ## 2026-12-01
 * **Update**: phone check of the nightly ([owner checks](owner-checks.md), issue 3): Travel Log (Nightly) 0.3.0~dev.20261130.0da3630 installs from the `nexumia` remote, starts at 360×720 with the demo recordings and is marked for Phosh's mobile app grid. The other phone items need the owner's server or account, a walk, the location portal and the owner's session (a private test bus has neither), or a busy month of real data, and stay open.

@@ -9,12 +9,13 @@ from vestigia.api.client import Dawarich
 
 
 class Account:
-    def __init__(self, settings_store, secrets, http=None):
+    def __init__(self, settings_store, secrets, http=None,
+                 certificate_path=None):
         self.settings_store = settings_store
         self.secrets = secrets
         self.http = http or Client(USER_AGENT)
         self.certificate = ClientCertificate(settings_store, secrets.keyring,
-                                             self.http)
+                                             self.http, certificate_path)
         # What is wrong with the saved certificate shows in the
         # preferences (CertificateGroup).
         self.certificate.load()

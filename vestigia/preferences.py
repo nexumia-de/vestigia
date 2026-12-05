@@ -46,9 +46,21 @@ class PreferencesDialog(Adw.PreferencesDialog):
         self.account_row.add_suffix(self.log_out_button)
         return group
 
-    def _on_certificate(self, message):
-        """The certificate changed: the day is fetched again with it."""
-        self.window.toast(message)
+    def _on_certificate(self, message, undo=None):
+        """The certificate changed: the day is fetched again with it. A
+        remove offers Undo. The toast is the dialog's own: the window's
+        is hidden behind the dialog."""
+        toast = Adw.Toast(title=message)
+        if undo is not None:
+            def on_undo(*_):
+                undo()
+                self._reload_day()
+            toast.set_button_label("Undo")
+            toast.connect("button-clicked", on_undo)
+        self.add_toast(toast)
+        self._reload_day()
+
+    def _reload_day(self):
         if self.window.history is not None:
             self.window.history.load()
 

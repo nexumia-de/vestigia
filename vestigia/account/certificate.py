@@ -6,6 +6,7 @@ Only requests the app makes carry it (phosh_toolkit.http): the Dawarich
 server and the upload target, never a host a redirect leads to."""
 from phosh_toolkit import tls
 from phosh_toolkit.certificate import CertificateFile
+from phosh_toolkit.keyring import CERTIFICATE_PASSWORD
 from phosh_toolkit.settings import app_dir
 
 
@@ -47,9 +48,23 @@ class ClientCertificate:
         self.http.certificate = certificate
 
     def remove(self):
+        """Forget the certificate; returns what `restore()` needs for
+        Undo, or None if the saved one could not be used anyway."""
+        try:
+            data = self.file.path.read_bytes()
+            password = self.file.keyring.lookup(CERTIFICATE_PASSWORD) or ""
+            tls.load(data, password)
+            saved = (data, password)
+        except (OSError, tls.CertificateError):
+            saved = None
         self.file.delete()
         self._remember(False)
         self.http.certificate = None
+        return saved
+
+    def restore(self, saved):
+        """Undo `remove()`. OSError if the file can't be written."""
+        self.save(*saved)
 
     def _remember(self, saved):
         settings = self.settings_store.load()

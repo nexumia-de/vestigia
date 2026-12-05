@@ -604,7 +604,15 @@ def test_preferences_change_the_client_certificate(app, trust, mtls_server, pki)
     group.apply_button.emit("clicked")
     assert account.certificate.saved and not group.apply_button.get_visible()
     assert account.client().health() == "1.18.1"
+    toasts = []
+    dialog.add_toast = toasts.append
     group.remove_button.emit("clicked")
     assert not account.certificate.saved and account.http.certificate is None
+    # Undo, not confirm: the toast brings the certificate back.
+    assert toasts[-1].get_title() == "Certificate removed"
+    toasts[-1].emit("button-clicked")
+    assert account.certificate.saved and account.http.certificate is not None
+    assert "Robin's phone" in group.row.get_subtitle()
+    assert account.client().health() == "1.18.1"
     dialog.close()
     window.destroy()
