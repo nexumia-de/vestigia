@@ -1,5 +1,8 @@
 # Directory Update Log
 
+## 2026-12-06
+* **Update**: the reusable workflows of phosh-toolkit are pinned to v0.10.0 (`3cf8d3f`, before v0.8.1). Its Flatpak workflow takes each screenshot once (phone, light) on a pull request instead of at every size and colour scheme, and a newer push cancels the builds of the older one; release pull requests, pushes to the default branch and tags are unchanged. The `phosh-toolkit` module in the manifest stays at its tag.
+
 ## 2026-12-05
 * **Update**: Client certificate for mutual TLS (#51): a "Client Certificate" group on the setup page and in Preferences → General (PKCS #12 or PEM, private copy, password in the keyring) and the shared `phosh_toolkit.http.Client` presenting it, as in Ephyra and Nauta. "Report a Problem…" now has its own HTTP client so GitHub never sees the certificate. See [client certificate](client-certificate.md); the 2026-11-22 remark that the app has no mutual TLS is obsolete.
 * **Update**: Review of #53: removing the certificate in Preferences now offers Undo in the dialog's toast (rule "Undo, not confirm"), a failed remove shows its error, and demo mode keeps its own certificate file instead of the real one in `$XDG_DATA_HOME/vestigia/`.
