@@ -1,5 +1,8 @@
 # Directory Update Log
 
+## 2026-12-07
+* **Update**: phosh-toolkit v0.10.0 (`3cf8d3f`, before v0.8.1) for the `phosh-toolkit` module of the manifest and the `toolkit/` submodule, as the workflows already were (#58). The shared modules file `flatpak/libshumate.yml` is unchanged between the tags. For users: "Report a Problem…" can save the GitHub token with its own button after GitHub checked it, and a PKCS #12 file GLib refuses gets a message to export it again; the rest (download engine, metered check, cancellable requests) is not used by Vestigia. [Dependencies](dependencies.md) updated.
+
 ## 2026-12-06
 * **Update**: the reusable workflows of phosh-toolkit are pinned to v0.10.0 (`3cf8d3f`, before v0.8.1). Its Flatpak workflow takes each screenshot once (phone, light) on a pull request instead of at every size and colour scheme, and a newer push cancels the builds of the older one; release pull requests, pushes to the default branch and tags are unchanged. The `phosh-toolkit` module in the manifest stays at its tag.
 
