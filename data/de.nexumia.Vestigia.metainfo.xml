@@ -48,22 +48,31 @@
   <screenshots>
     <screenshot type="default">
       <caption>The tracks and visits of a day on the map</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.3.0/day-phone-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.0/day-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>The tracks and visits of a day on the map</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.3.0/day-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.0/day-desktop-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Distance, time moving and visits of the day</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.3.0/summary-phone-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.0/summary-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Distance, time moving and visits of the day</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.3.0/summary-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.0/summary-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.4.0" date="2026-12-07">
+      <description>
+        <ul>
+          <li>Choose a client certificate for a Dawarich server behind mutual TLS, when you connect and later in the preferences.</li>
+          <li>Report a Problem can save your GitHub token with its own button before you send a report.</li>
+          <li>A client certificate file that could not be read now tells you to export it again.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3.0" date="2026-11-23">
       <description>
         <ul>
