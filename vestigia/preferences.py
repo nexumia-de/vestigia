@@ -31,7 +31,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         account = self.window.account
         group = Adw.PreferencesGroup(title="Account")
         if not account.configured:
-            group.set_description("Not connected to a Dawarich server.")
+            group.set_description("Not connected to a Dawarich server")
             return group
         self.account_row = Adw.ActionRow(
             title=account.email or "Dawarich account",

@@ -71,7 +71,7 @@ class TrackingPage(Adw.PreferencesPage):
 
         self.custom = Adw.PreferencesGroup(
             title="Other Server",
-            description="Any server that receives Overland or OwnTracks HTTP.")
+            description="Any server that receives Overland or OwnTracks HTTP")
         self.protocol_row, self.protocol_keys = combo("Protocol", PROTOCOLS,
                                                       s.target_protocol)
         self.url_row = Adw.EntryRow(title="Address", text=s.target_url)
