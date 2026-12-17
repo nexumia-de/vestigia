@@ -1,7 +1,8 @@
 """The history page: one day's tracks on the map, the summary and visits
 in a sidebar that overlays the map on the phone. Previous/next day and
-the date picker sit in a bottom bar within thumb reach (phosh-toolkit
-adaptive rule 10); the header keeps title, sidebar toggle and menu. One
+the date picker and the tracking toggle sit in a bottom bar within thumb
+reach (phosh-toolkit adaptive rule 10); the header keeps the title,
+sidebar toggle and menu. The period is shown only in the bottom bar. One
 navigation view per window, so the sidebar is an AdwOverlaySplitView,
 not a nested navigation split view (rule 9)."""
 from datetime import date, datetime, timedelta
@@ -32,17 +33,12 @@ class DayPage(Adw.NavigationPage):
 
         self.toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar()
-        self.title = Adw.WindowTitle(title=NAME)
-        header.set_title_widget(self.title)
         header.pack_end(window.menu_button())
         self.sidebar_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic",
                                                tooltip_text="Day Summary")
         self.sidebar_button.update_property([Gtk.AccessibleProperty.LABEL],
                                             ["Day Summary"])
         header.pack_start(self.sidebar_button)
-        self.record_button = Gtk.ToggleButton(icon_name="media-record-symbolic")
-        self.record_button.connect("toggled", self._on_record)
-        header.pack_end(self.record_button)
         self.header = header
         self.toolbar.add_top_bar(header)
         # A saved copy is shown because the server cannot be reached.
@@ -79,6 +75,8 @@ class DayPage(Adw.NavigationPage):
         self.prev_button = self.bar.prev_button
         self.next_button = self.bar.next_button
         self.date_button = self.bar.date_button
+        self.record_button = self.bar.record_button
+        self.record_button.connect("toggled", self._on_record)
 
         self.sidebar = Sidebar()
         self.sidebar.connect("visit-activated", self._on_visit)
@@ -132,8 +130,7 @@ class DayPage(Adw.NavigationPage):
         """Fetch the period in a worker; late answers for another period
         are dropped. Single days come from the cache when they can."""
         period = self.period()
-        text = self.bar.show_period(period)
-        self.title.set_subtitle(text)
+        self.bar.show_period(period)
         server = self.window.account.server_url
         saved = cache.load(server, period.start) if period.single_day else None
         if saved is not None:
