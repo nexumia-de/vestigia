@@ -10,6 +10,14 @@ from vestigia.account.errors import describe
 from vestigia.stats import model
 
 
+def total_row(title):
+    """A read-only total: a property row (toolkit design rule 1), the
+    same as the Day Summary's. Set the value with `set_subtitle()`."""
+    row = Adw.ActionRow(title=title, subtitle="—")
+    row.add_css_class("property")
+    return row
+
+
 def property_row(title, value=""):
     row = Adw.ActionRow(title=title)
     label = Gtk.Label(label=value, css_classes=["numeric", "dim-label"])
@@ -36,7 +44,7 @@ class StatsPage(Adw.NavigationPage):
         self.set_child(toolbar)
 
         self.totals = Adw.PreferencesGroup(title="All Time")
-        self.total_rows = {key: property_row(title) for key, title in (
+        self.total_rows = {key: total_row(title) for key, title in (
             ("distance", "Distance"), ("points", "Points"),
             ("countries", "Countries"), ("cities", "Cities"))}
         for row in self.total_rows.values():
@@ -61,9 +69,9 @@ class StatsPage(Adw.NavigationPage):
             self.stack.set_visible_child_name("error")
             return
         totals = model.totals(stats)
-        self.total_rows["distance"].value.set_label(f"{totals['distance']} km")
+        self.total_rows["distance"].set_subtitle(f"{totals['distance']} km")
         for key in ("points", "countries", "cities"):
-            self.total_rows[key].value.set_label(f"{totals[key]:,}")
+            self.total_rows[key].set_subtitle(f"{totals[key]:,}")
         self.years = model.years(stats)
         self.year_row.set_model(Gtk.StringList.new([str(y) for y, _k, _m in self.years]))
         self.year_group.set_visible(bool(self.years))

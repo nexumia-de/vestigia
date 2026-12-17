@@ -500,7 +500,7 @@ def test_statistics_page(app):
     page = window.nav.get_visible_page()
     assert page.get_tag() == "statistics"
     run_until(lambda: page.month_rows)
-    assert page.total_rows["points"].value.get_label() == "43"
+    assert page.total_rows["points"].get_subtitle() == "43"
     assert page.month_rows[3].value.get_label() == "2 km"
     run_until(lambda: "reverse geocoding" in page.places.get_description())
     window.destroy()
