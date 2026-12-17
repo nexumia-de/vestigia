@@ -19,7 +19,7 @@ class CertificateGroup(Adw.PreferencesGroup):
         super().__init__(
             title="Client Certificate",
             description="Only if your server sits behind a proxy that "
-                        "asks for a certificate (mutual TLS).")
+                        "asks for a certificate (mutual TLS)")
         self.window = window
         self.certificate = certificate
         self.on_apply = on_apply

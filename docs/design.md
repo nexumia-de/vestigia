@@ -38,7 +38,7 @@ Why violet (chosen 2026-11-16 for the scaffold):
 
 | Screen | Narrow (≤ 600 sp) | Wide |
 |---|---|---|
-| Connect to Dawarich (no account) | `AdwPreferencesPage`: server address; optional Client Certificate group (choose file, password, remove); log in with e-mail and password (pill "Log In", suggested) or paste the API key ("Use Key"); errors in an `AdwBanner`; scrolls for the on-screen keyboard, nothing focused when it opens | same, centred column |
+| Connect to Dawarich (no account) | `AdwPreferencesPage` in task order (toolkit P10): server address; log in with e-mail and password (pill "Log In", suggested) or paste the API key ("Use Key"); last the optional Client Certificate group (choose file, password, remove); errors in an `AdwBanner`; scrolls for the on-screen keyboard, nothing focused when it opens | same, centred column |
 | Day (account saved) | OSM map filling the page with the day's tracks (accent line over a casing in the accent's text colour) and visits as markers, fitted to the day (again after a resize until the user moves the map); bottom bar within thumb reach: previous, the period button with a popover (Day / Week / Month as linked toggle buttons over a calendar that marks days with data), next (off when the period reaches today); header: title with the day as subtitle, menu; "Show My Location" as a round OSD button bottom right | same |
 | Day without data | `AdwStatusPage` "No Data on This Day" instead of the map; the bottom bar stays | same |
 | Day not loaded | `AdwStatusPage` "Server Unreachable" (no saved copy) or "Day Not Loaded" with the reason, both with Retry | same |

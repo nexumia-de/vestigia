@@ -1,7 +1,8 @@
-"""First-run page: server address, an optional client certificate for a
-server behind mutual TLS, then log in with e-mail and password
-(two-factor code on a pushed page) or paste the API key. The form
-scrolls for the on-screen keyboard; no field is focused when it opens."""
+"""First-run page: server address, then log in with e-mail and password
+(two-factor code on a pushed page) or paste the API key, and last an
+optional client certificate for a server behind mutual TLS (toolkit
+design P10: most wanted first). The form scrolls for the on-screen
+keyboard; no field is focused when it opens."""
 from gi.repository import Adw, GLib, Gtk
 from phosh_toolkit import tasks, tls
 from vestigia.account.certificate_group import CertificateGroup
@@ -31,12 +32,10 @@ class SetupPage(Adw.NavigationPage):
         self.url_row.set_input_purpose(Gtk.InputPurpose.URL)
         server.add(self.url_row)
         page.add(server)
-        self.certificate = CertificateGroup(window, self.account.certificate)
-        page.add(self.certificate)
 
         login = Adw.PreferencesGroup(
             title="Log In", description="With the e-mail address and password "
-                                        "of your Dawarich account.")
+                                        "of your Dawarich account")
         self.email_row = Adw.EntryRow(title="E-mail")
         self.email_row.set_input_purpose(Gtk.InputPurpose.EMAIL)
         self.password_row = Adw.PasswordEntryRow(title="Password")
@@ -57,6 +56,8 @@ class SetupPage(Adw.NavigationPage):
         self.key_button = self._button("Use Key", self._on_key, False)
         key.add(self.key_button)
         page.add(key)
+        self.certificate = CertificateGroup(window, self.account.certificate)
+        page.add(self.certificate)
 
         toolbar.set_content(page)
         self.set_child(toolbar)
