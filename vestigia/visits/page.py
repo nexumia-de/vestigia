@@ -40,7 +40,7 @@ class VisitPage(Adw.NavigationPage):
         page.add(about)
 
         self.places_group = Adw.PreferencesGroup(
-            title="Place", description="Places Dawarich suggests for this visit.")
+            title="Place", description="Places Dawarich suggests for this visit")
         self.place_rows = []
         page.add(self.places_group)
 
@@ -73,7 +73,7 @@ class VisitPage(Adw.NavigationPage):
 
     def _on_places(self, places, error):
         if error is not None or not places:
-            self.places_group.set_description("No suggestions for this visit.")
+            self.places_group.set_description("No suggestions for this visit")
             return
         group = None
         for place in places:
