@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-17
+* **Update**: [Design](design.md) (#63): "Log In / Log Out" became "Sign In / Sign Out" in the setup page, the preferences, the tracking settings and the rejected-key banner, following the toolkit rule. The trailing periods and `.dim-label` of the same issue are still open.
 * **Update**: [Design](design.md), [tracking](tracking.md) (#66): the Start/Stop Tracking toggle moved from the day page's header into its bottom bar, within thumb reach (toolkit adaptive rule 10); the header no longer repeats the period as a subtitle, which was cut off at 360 px.
 
 ## 2026-12-07
