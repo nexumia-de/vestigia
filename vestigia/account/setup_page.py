@@ -1,5 +1,5 @@
 """First-run page: server address, an optional client certificate for a
-server behind mutual TLS, then log in with e-mail and password
+server behind mutual TLS, then sign in with e-mail and password
 (two-factor code on a pushed page) or paste the API key. The form
 scrolls for the on-screen keyboard; no field is focused when it opens."""
 from gi.repository import Adw, GLib, Gtk
@@ -35,7 +35,7 @@ class SetupPage(Adw.NavigationPage):
         page.add(self.certificate)
 
         login = Adw.PreferencesGroup(
-            title="Log In", description="With the e-mail address and password "
+            title="Sign In", description="With the e-mail address and password "
                                         "of your Dawarich account.")
         self.email_row = Adw.EntryRow(title="E-mail")
         self.email_row.set_input_purpose(Gtk.InputPurpose.EMAIL)
@@ -43,7 +43,7 @@ class SetupPage(Adw.NavigationPage):
         self.password_row.connect("entry-activated", self._on_login)
         login.add(self.email_row)
         login.add(self.password_row)
-        self.login_button = self._button("Log In", self._on_login, True)
+        self.login_button = self._button("Sign In", self._on_login, True)
         login.add(self.login_button)
         page.add(login)
 
