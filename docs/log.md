@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-17
+* **Update**: [Design](design.md) (#63): "Log In / Log Out" became "Sign In / Sign Out" in the setup page, the preferences, the tracking settings and the rejected-key banner, following the toolkit rule. The trailing periods and `.dim-label` of the same issue are still open.
 * **Update**: [Design](design.md) (#69): the statistics totals (distance, points, countries, cities) are property rows like the Day Summary's (toolkit design rule 1); the month rows keep the number as a suffix beside the level bar.
 
 ## 2026-12-07
