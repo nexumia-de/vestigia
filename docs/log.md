@@ -1,7 +1,8 @@
 # Directory Update Log
 
 ## 2026-12-17
-* **Update**: [Design](design.md) (#63): "Log In / Log Out" became "Sign In / Sign Out" in the setup page, the preferences, the tracking settings and the rejected-key banner, following the toolkit rule. The trailing periods and `.dim-label` of the same issue are still open.
+* **Update**: Design rules P8 and `.dim-label` (#63): no trailing period on the single-sentence descriptions (day, preferences, statistics, tracking settings, visit page), `.dimmed` instead of the deprecated `.dim-label` in the statistics page. "Sign In / Sign Out" is in #64.
+* **Update**: [Design](design.md) (#63): "Log In / Log Out" became "Sign In / Sign Out" in the setup page, the preferences, the tracking settings and the rejected-key banner, following the toolkit rule. The trailing periods and `.dim-label` of the same issue followed in #65.
 
 ## 2026-12-07
 * **Update**: phosh-toolkit v0.10.0 (`3cf8d3f`, before v0.8.1) for the `phosh-toolkit` module of the manifest and the `toolkit/` submodule, as the workflows already were (#58). The shared modules file `flatpak/libshumate.yml` is unchanged between the tags. For users: "Report a Problem…" can save the GitHub token with its own button after GitHub checked it, and a PKCS #12 file GLib refuses gets a message to export it again; the rest (download engine, metered check, cancellable requests) is not used by Vestigia. [Dependencies](dependencies.md) updated.

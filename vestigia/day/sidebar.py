@@ -54,4 +54,4 @@ class Sidebar(Adw.Bin):
             row.connect("activated", lambda _r, v=visit: self.emit("visit-activated", v))
             self.visits_group.add(row)
             self.visit_rows.append(row)
-        self.visits_group.set_description("" if day.visits else "No visits on this day.")
+        self.visits_group.set_description("" if day.visits else "No visits on this day")
