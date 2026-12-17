@@ -12,7 +12,7 @@ from vestigia.stats import model
 
 def property_row(title, value=""):
     row = Adw.ActionRow(title=title)
-    label = Gtk.Label(label=value, css_classes=["numeric", "dim-label"])
+    label = Gtk.Label(label=value, css_classes=["numeric", "dimmed"])
     row.add_suffix(label)
     row.value = label
     return row
@@ -76,7 +76,7 @@ class StatsPage(Adw.NavigationPage):
         self.month_rows = []
         index = self.year_row.get_selected()
         if not self.years or index >= len(self.years):
-            self.months.set_description("No distance recorded yet.")
+            self.months.set_description("No distance recorded yet")
             return
         year, total, months = self.years[index]
         self.months.set_description(f"{total} km in {year}")
