@@ -1,5 +1,8 @@
 # Directory Update Log
 
+## 2026-12-17
+* **Update**: [Design](design.md), [tracking](tracking.md) (#66): the Start/Stop Tracking toggle moved from the day page's header into its bottom bar, within thumb reach (toolkit adaptive rule 10); the header no longer repeats the period as a subtitle, which was cut off at 360 px.
+
 ## 2026-12-07
 * **Update**: phosh-toolkit v0.10.0 (`3cf8d3f`, before v0.8.1) for the `phosh-toolkit` module of the manifest and the `toolkit/` submodule, as the workflows already were (#58). The shared modules file `flatpak/libshumate.yml` is unchanged between the tags. For users: "Report a Problem…" can save the GitHub token with its own button after GitHub checked it, and a PKCS #12 file GLib refuses gets a message to export it again; the rest (download engine, metered check, cancellable requests) is not used by Vestigia. [Dependencies](dependencies.md) updated.
 
