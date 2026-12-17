@@ -81,7 +81,7 @@ location portal ──fix──▶ filter ──point──▶ store (SQLite) �
    - A retry after a lost answer re-sends the batch: safe with
      Dawarich, which stores a re-sent batch once (recorded, issue 2).
 5. **Service and status** (`vestigia/tracking/service.py`, owned by the
-   application): record button in the day page's header (Ctrl+R,
+   application): record toggle in the day page's bottom bar (Ctrl+R,
    `app.toggle-tracking`; red while recording, tooltip and accessible
    label "Start/Stop Tracking"), an `AdwBanner` while recording
    ("Recording · 12 waiting · uploaded 10:14", or the upload or portal
