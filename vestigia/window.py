@@ -86,7 +86,7 @@ class Window(Adw.ApplicationWindow):
                 self.nav.get_visible_page().get_tag() == "setup":
             return
         self.account.secrets.clear()
-        self.show_setup("The server rejected the API key. Log in again.")
+        self.show_setup("The server rejected the API key. Sign in again.")
 
     def connected(self, persistent):
         self.show_keyring_state(persistent)

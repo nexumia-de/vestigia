@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-17
+* **Update**: [Design](design.md) (#63): "Log In / Log Out" became "Sign In / Sign Out" in the setup page, the preferences, the tracking settings and the rejected-key banner, following the toolkit rule. The trailing periods and `.dim-label` of the same issue are still open.
 * **Update**: the toolkit pin (manifest, submodule `toolkit/`, reusable workflows) is `v0.14.0` (`a74da69`, was `v0.10.0`), issues #57 and #54: results of `tasks.run` arrive even while slow frames keep redrawing (toolkit #100) and a refused PKCS #12 file asks the user to export it again (toolkit #89). No call changed.
 
 ## 2026-12-07
