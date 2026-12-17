@@ -71,12 +71,12 @@ class TrackingPage(Adw.PreferencesPage):
 
         self.custom = Adw.PreferencesGroup(
             title="Other Server",
-            description="Any server that receives Overland or OwnTracks HTTP.")
+            description="Any server that receives Overland or OwnTracks HTTP")
         self.protocol_row, self.protocol_keys = combo("Protocol", PROTOCOLS,
                                                       s.target_protocol)
         self.url_row = Adw.EntryRow(title="Address", text=s.target_url)
         self.url_row.set_input_purpose(Gtk.InputPurpose.URL)
-        self.auth_row, self.auth_keys = combo("Log In With", AUTHS, s.target_auth)
+        self.auth_row, self.auth_keys = combo("Sign In With", AUTHS, s.target_auth)
         self.user_row = Adw.EntryRow(title="User Name", text=s.target_user)
         self.secret_row = Adw.PasswordEntryRow(title="Token or Password")
         self.secret_row.set_text(self.account.secrets.target_secret() or "")

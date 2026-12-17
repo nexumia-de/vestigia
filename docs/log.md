@@ -1,6 +1,10 @@
 # Directory Update Log
 
 ## 2026-12-17
+* **Update**: Design rules P8 and `.dim-label` (#63): no trailing period on the single-sentence descriptions (day, preferences, statistics, tracking settings, visit page), `.dimmed` instead of the deprecated `.dim-label` in the statistics page. "Sign In / Sign Out" is in #64.
+* **Update**: [Design](design.md) (#63): "Log In / Log Out" became "Sign In / Sign Out" in the setup page, the preferences, the tracking settings and the rejected-key banner, following the toolkit rule. The trailing periods and `.dim-label` of the same issue followed in #65.
+* **Update**: [Design](design.md) (#63): "Log In / Log Out" became "Sign In / Sign Out" in the setup page, the preferences, the tracking settings and the rejected-key banner, following the toolkit rule. The trailing periods and `.dim-label` of the same issue are still open.
+* **Update**: the toolkit pin (manifest, submodule `toolkit/`, reusable workflows) is `v0.14.0` (`a74da69`, was `v0.10.0`), issues #57 and #54: results of `tasks.run` arrive even while slow frames keep redrawing (toolkit #100) and a refused PKCS #12 file asks the user to export it again (toolkit #89). No call changed.
 * **Update**: [Design](design.md) (#68, #63): the setup page puts the optional Client Certificate group last, after logging in and the API key (toolkit design P10); the setup, certificate and two-factor descriptions lose their trailing period (P8).
 
 ## 2026-12-07

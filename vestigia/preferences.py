@@ -1,4 +1,4 @@
-"""Preferences: the account (who is connected, log out) with its client
+"""Preferences: the account (who is connected, sign out) with its client
 certificate, the style (Follow System, Light, Dark) and the tracking
 settings."""
 from gi.repository import Adw, Gtk
@@ -31,7 +31,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         account = self.window.account
         group = Adw.PreferencesGroup(title="Account")
         if not account.configured:
-            group.set_description("Not connected to a Dawarich server.")
+            group.set_description("Not connected to a Dawarich server")
             return group
         self.account_row = Adw.ActionRow(
             title=account.email or "Dawarich account",
@@ -39,7 +39,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         self.account_row.add_css_class("property")
         group.add(self.account_row)
         # Destructive, so at the end of the row; Undo comes as a toast.
-        self.log_out_button = Gtk.Button(label="Log Out",
+        self.log_out_button = Gtk.Button(label="Sign Out",
                                          valign=Gtk.Align.CENTER)
         self.log_out_button.add_css_class("destructive-action")
         self.log_out_button.connect("clicked", self._on_log_out)
