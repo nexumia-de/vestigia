@@ -1,6 +1,7 @@
 """The bottom bar of the history page: previous, the period with a
 popover (day / week / month and a calendar marking days with data),
-next. Within thumb reach (phosh-toolkit adaptive rule 10)."""
+next, and the Start/Stop Tracking toggle (the page connects it). Within
+thumb reach (phosh-toolkit adaptive rule 10): four targets at most."""
 from datetime import date
 
 from gi.repository import Adw, GLib, GObject, Gtk
@@ -53,7 +54,13 @@ class DayBar(Adw.Bin):
         self.date_button.add_css_class("flat")
         box.set_start_widget(self.prev_button)
         box.set_center_widget(self.date_button)
-        box.set_end_widget(self.next_button)
+        self.record_button = Gtk.ToggleButton(icon_name="media-record-symbolic")
+        self.record_button.set_size_request(48, 48)
+        self.record_button.add_css_class("flat")
+        end = Gtk.Box(spacing=6)
+        end.append(self.next_button)
+        end.append(self.record_button)
+        box.set_end_widget(end)
         self.set_child(box)
 
     def _icon_button(self, icon, step):
