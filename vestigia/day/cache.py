@@ -1,6 +1,6 @@
 """Fetched days on disk, keyed by server and day, for offline use:
 $XDG_CACHE_HOME/vestigia/days/<server hash>/<YYYY-MM-DD>.json. Only
-what the day view shows is stored; log out removes everything. No GTK."""
+what the day view shows is stored; sign out removes everything. No GTK."""
 import hashlib
 import json
 import os
