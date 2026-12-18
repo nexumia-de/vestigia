@@ -18,7 +18,7 @@ class OtpPage(Adw.NavigationPage):
         page = Adw.PreferencesPage()
         group = Adw.PreferencesGroup(
             description="Enter the code from your authenticator app or one of "
-                        "your backup codes.")
+                        "your backup codes")
         self.code_row = Adw.EntryRow(title="Code")
         self.code_row.set_input_purpose(Gtk.InputPurpose.DIGITS)
         self.code_row.connect("entry-activated", self._on_verify)
