@@ -20,24 +20,32 @@ class VisitPage(Adw.NavigationPage):
         toolbar.add_top_bar(Adw.HeaderBar())
         page = Adw.PreferencesPage()
 
-        about = Adw.PreferencesGroup()
+        # One kind of row per group (toolkit design P2): the name to
+        # edit, the visit's properties, then the action.
+        name_group = Adw.PreferencesGroup()
         self.name_row = Adw.EntryRow(title="Name", text=visit.name,
                                      show_apply_button=True)
         self.name_row.connect("apply", self._on_rename)
-        about.add(self.name_row)
+        name_group.add(self.name_row)
+        page.add(name_group)
+
+        details = Adw.PreferencesGroup()
         time_row = Adw.ActionRow(title="Time", subtitle=text.span(
             visit.started_at, visit.ended_at))
         time_row.add_css_class("property")
-        about.add(time_row)
+        details.add(time_row)
         self.status_row = Adw.ActionRow(title="Status",
                                         subtitle=STATUS.get(visit.status, visit.status))
         self.status_row.add_css_class("property")
-        about.add(self.status_row)
+        details.add(self.status_row)
+        page.add(details)
+
+        actions = Adw.PreferencesGroup()
         map_row = Adw.ActionRow(title="Show on Map", activatable=True)
         map_row.add_suffix(Gtk.Image(icon_name="mark-location-symbolic"))
         map_row.connect("activated", self._on_map)
-        about.add(map_row)
-        page.add(about)
+        actions.add(map_row)
+        page.add(actions)
 
         self.places_group = Adw.PreferencesGroup(
             title="Place", description="Places Dawarich suggests for this visit")
