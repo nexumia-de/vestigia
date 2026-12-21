@@ -48,22 +48,32 @@
   <screenshots>
     <screenshot type="default">
       <caption>The tracks and visits of a day on the map</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.1/day-phone-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.2/day-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>The tracks and visits of a day on the map</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.1/day-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.2/day-desktop-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Distance, time moving and visits of the day</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.1/summary-phone-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.2/summary-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Distance, time moving and visits of the day</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.1/summary-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.2/summary-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.4.2" date="2026-12-21">
+      <description>
+        <ul>
+          <li>The first-start page asks for the e-mail and password before the optional client certificate</li>
+          <li>Statistics shows its totals in the same style as the day summary</li>
+          <li>Start and stop tracking with the button in the bottom bar, within thumb reach, and the header no longer shows a cut-off date</li>
+          <li>The visit page groups the name, the details and "Show on Map" separately</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.1" date="2026-12-17">
       <description>
         <ul>
