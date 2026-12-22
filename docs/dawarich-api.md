@@ -42,7 +42,8 @@ sources:
 
 Read from the Dawarich source at **1.18.1** (2026-10-26, commit
 `60941b3`) on 2026-10-27, smoke-tested the same day against a local
-1.18.1 server from `dev/dawarich/` ([dev environment](dev-environment.md)),
+1.18.1 server from `dev/dawarich/` ([dev environment](dev-environment.md);
+its compose file has moved to newer versions since),
 and on 2026-11-22 recorded from that server into `tests/data/dawarich/`
 with `dev/dawarich/record.py`[^recorded]: one JSON file per answer
 (request, status, the headers Vestigia reads, body; API key, password,
@@ -247,6 +248,22 @@ recordings in `tests/data/dawarich/<name>.json`) against
    ([range view](decisions/range-view.md)).
 7. ~~Oldest supported version~~: 1.18.1, the version the answers were
    recorded from ([decision](decisions/minimum-server-version.md)).
+
+# Compared with 1.25.0
+
+On 2026-12-22 `dev/dawarich/record.py` ran against a fresh 1.25.0 server
+and its answers were compared with the 1.18.1 recordings by status and
+by field names and types, not by value. The recordings were not
+replaced: 1.18.1 stays the oldest supported version.
+
+- Every request got the same status; no field is gone.
+- New fields: `anomaly_override` (points, track points), `center`
+  (visits, timeline entries), `local_timezone` (timeline entries),
+  `notes` (timeline days), `features.achievements_api` and
+  `features.family_management` (`users/me`).
+- Other types: `summary.facts` (new, timeline days) is a string or
+  `null`; `settings.speed_color_scale` (`users/me`) is a string where it
+  was `null`. Vestigia reads neither.
 
 [^swagger]: Dawarich OpenAPI description (swagger/v1/swagger.yaml, 1.18.1, commit 60941b3)
 [^routes]: Dawarich routes (config/routes.rb, commit 60941b3)

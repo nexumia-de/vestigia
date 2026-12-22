@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-22
+* **Fix**: the local Dawarich server starts again (#81): since the PostGIS image moved to PostgreSQL 18 (#38) the database container exited because `dev/dawarich/compose.yml` mounted its volume at `/var/lib/postgresql/data`; it is `/var/lib/postgresql` now. The [dev environment](dev-environment.md) and the compose header no longer name a Dawarich version that Dependabot changes. The recordings stay at 1.18.1; what 1.25.0 answers differently is in [Dawarich API](dawarich-api.md#compared-with-1250).
 * **Fix**: a map could stay without tiles until it was moved; the cause was in libshumate 1.7.0 (nexumia-de/phosh-toolkit#144). The toolkit pin (manifest, submodule `toolkit/`, reusable workflows) is `v0.17.0` (`d68d9b6`, was `v0.15.0`), whose `flatpak/libshumate.yml` builds libshumate 1.7.1 with upstream's fix (#82). The fault was measured in Taberna and in a test program, not in Vestigia. No call changed: of the modules Vestigia uses, only `http` (new optional arguments for uploads) and `widgets` (a new helper) differ. [Dependencies](dependencies.md) updated.
 * **Update**: the toolkit pin (manifest, submodule `toolkit/`, reusable workflows) is `v0.15.0` (`8ce45ad`, was `v0.14.0`), #79. The changes are in modules Vestigia does not use (`connection_form` split, `images` atomic writes, `downloads` shared space limit) and in the Flatpak workflow's build cache key; `flatpak/libshumate.yml` is unchanged between the tags. No call changed. [Dependencies](dependencies.md) updated.
 
