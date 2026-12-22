@@ -1,5 +1,8 @@
 # Directory Update Log
 
+## 2026-12-22
+* **Update**: the toolkit pin (manifest, submodule `toolkit/`, reusable workflows) is `v0.15.0` (`8ce45ad`, was `v0.14.0`), #79. The changes are in modules Vestigia does not use (`connection_form` split, `images` atomic writes, `downloads` shared space limit) and in the Flatpak workflow's build cache key; `flatpak/libshumate.yml` is unchanged between the tags. No call changed. [Dependencies](dependencies.md) updated.
+
 ## 2026-12-17
 * **Update**: Design rules P8 and `.dim-label` (#63): no trailing period on the single-sentence descriptions (day, preferences, statistics, tracking settings, visit page), `.dimmed` instead of the deprecated `.dim-label` in the statistics page. "Sign In / Sign Out" is in #64.
 * **Update**: [Design](design.md) (#63): "Log In / Log Out" became "Sign In / Sign Out" in the setup page, the preferences, the tracking settings and the rejected-key banner, following the toolkit rule. The trailing periods and `.dim-label` of the same issue followed in #65.
