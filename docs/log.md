@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-22
+* **Fix**: a map could stay without tiles until it was moved; the cause was in libshumate 1.7.0 (nexumia-de/phosh-toolkit#144). The toolkit pin (manifest, submodule `toolkit/`, reusable workflows) is `v0.17.0` (`d68d9b6`, was `v0.15.0`), whose `flatpak/libshumate.yml` builds libshumate 1.7.1 with upstream's fix (#82). The fault was measured in Taberna and in a test program, not in Vestigia. No call changed: of the modules Vestigia uses, only `http` (new optional arguments for uploads) and `widgets` (a new helper) differ. [Dependencies](dependencies.md) updated.
+* **Update**: the toolkit pin (manifest, submodule `toolkit/`, reusable workflows) is `v0.15.0` (`8ce45ad`, was `v0.14.0`), #79. The changes are in modules Vestigia does not use (`connection_form` split, `images` atomic writes, `downloads` shared space limit) and in the Flatpak workflow's build cache key; `flatpak/libshumate.yml` is unchanged between the tags. No call changed. [Dependencies](dependencies.md) updated.
+
 ## 2026-12-17
 * **Update**: Design rules P8 and `.dim-label` (#63): no trailing period on the single-sentence descriptions (day, preferences, statistics, tracking settings, visit page), `.dimmed` instead of the deprecated `.dim-label` in the statistics page. "Sign In / Sign Out" is in #64.
 * **Update**: [Design](design.md) (#63): "Log In / Log Out" became "Sign In / Sign Out" in the setup page, the preferences, the tracking settings and the rejected-key banner, following the toolkit rule. The trailing periods and `.dim-label` of the same issue followed in #65.

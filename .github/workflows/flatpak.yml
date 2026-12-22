@@ -10,7 +10,7 @@ jobs:
   flatpak:
     permissions:
       contents: write
-    uses: nexumia-de/phosh-toolkit/.github/workflows/flatpak.yml@a74da6925d529501d48faa96d03c0a419f0b905f # v0.14.0
+    uses: nexumia-de/phosh-toolkit/.github/workflows/flatpak.yml@d68d9b69c4c399f6a21e7f5db24e1441782af231 # v0.17.0
     with:
       manifest: de.nexumia.Vestigia.yml
       # Tags publish Travel Log, every push to main publishes Travel Log (Nightly);
