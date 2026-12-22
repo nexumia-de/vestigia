@@ -9,11 +9,11 @@ sources:
     resource: https://github.com/protobuf-c/protobuf-c/releases/download/v1.5.2/protobuf-c-1.5.2.tar.gz
     title: protobuf-c 1.5.2 tarball (LICENSE)
   - id: libshumate
-    resource: https://download.gnome.org/sources/libshumate/1.7/libshumate-1.7.0.tar.xz
-    title: libshumate 1.7.0 tarball (COPYING, meson.build)
+    resource: https://download.gnome.org/sources/libshumate/1.7/libshumate-1.7.1.tar.xz
+    title: libshumate 1.7.1 tarball (COPYING, meson.build)
   - id: toolkit
-    resource: https://github.com/nexumia-de/phosh-toolkit/tree/v0.15.0
-    title: phosh-toolkit v0.15.0 (LICENSE, flatpak/libshumate.yml)
+    resource: https://github.com/nexumia-de/phosh-toolkit/tree/v0.17.0
+    title: phosh-toolkit v0.17.0 (LICENSE, flatpak/libshumate.yml)
 ---
 
 # Rules
@@ -28,8 +28,8 @@ installs no licence files.
 | Module | Version | Licence | Licence files | Updates |
 |---|---|---|---|---|
 | `protobuf-c` | 1.5.2 | BSD-2-Clause[^protobuf-c] | `LICENSE` → `/app/share/licenses/<app id>/protobuf-c/` | in phosh-toolkit (`flatpak/libshumate.yml`) |
-| `libshumate` | 1.7.0 | LGPL-2.1-or-later[^libshumate] | `COPYING` → `/app/share/licenses/<app id>/libshumate/` | in phosh-toolkit (`flatpak/libshumate.yml`) |
-| `phosh-toolkit` | tag `v0.15.0` (commit `8ce45ad`) | GPL-3.0-or-later[^toolkit] (own code, same author) | `LICENSE` → `/app/share/licenses/<app id>/phosh-toolkit/` | git tag checker |
+| `libshumate` | 1.7.1 | LGPL-2.1-or-later[^libshumate] | `COPYING` → `/app/share/licenses/<app id>/libshumate/` | in phosh-toolkit (`flatpak/libshumate.yml`) |
+| `phosh-toolkit` | tag `v0.17.0` (commit `d68d9b6`) | GPL-3.0-or-later[^toolkit] (own code, same author) | `LICENSE` → `/app/share/licenses/<app id>/phosh-toolkit/` | git tag checker |
 
 protobuf-c is only there because libshumate needs it for vector tiles.
 Both come from the toolkit's shared module file
@@ -58,5 +58,5 @@ No code or assets from Dawarich (AGPL-3.0); its API facts come from its
 source ([Dawarich API](dawarich-api.md)).
 
 [^protobuf-c]: protobuf-c 1.5.2 tarball (LICENSE)
-[^libshumate]: libshumate 1.7.0 tarball (COPYING, meson.build)
-[^toolkit]: phosh-toolkit v0.15.0 (LICENSE, flatpak/libshumate.yml)
+[^libshumate]: libshumate 1.7.1 tarball (COPYING, meson.build)
+[^toolkit]: phosh-toolkit v0.17.0 (LICENSE, flatpak/libshumate.yml)
