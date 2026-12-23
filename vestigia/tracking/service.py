@@ -88,6 +88,12 @@ class Tracker(GObject.Object):
         self.store.prune(self.settings.keep_days, target.key if target else None)
         self.emit("changed")
 
+    def forget_window(self, window):
+        """`window` is closed: a source started later has no parent for
+        the portal's dialog, as after a start at login."""
+        if self.window is window:
+            self.window = None
+
     def stop(self):
         if not self.running:
             return

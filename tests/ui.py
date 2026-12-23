@@ -1,4 +1,11 @@
 """What the tests of the real widgets share."""
+import gc
+import threading
+import time
+import weakref
+from collections import Counter
+from contextlib import contextmanager
+
 from gi.repository import GLib
 from phosh_toolkit.testing import run_until
 
@@ -41,3 +48,69 @@ def open_recorded_visit(app):
     page.sidebar.visit_rows[0].emit("activated")
     run_until(lambda: visible_tag(window) == "visit")
     return window, account, page, window.nav.get_visible_page()
+
+
+def shown(window):
+    """The history page with the recorded day."""
+    page = window.history
+    run_until(lambda: page.current is not None and page._loading == 0)
+    return page
+
+
+def wait(seconds):
+    end = time.monotonic() + seconds
+    run_until(lambda: time.monotonic() > end)
+
+
+def parts(widget):
+    """Weak references to `widget` and those in it that hold Python data
+    (the map, the day bar); the others have no Python object to watch."""
+    found, widgets = [], [widget]
+    for parent in widgets:      # grows
+        if vars(parent):
+            found.append(weakref.ref(parent))
+        child = parent.get_first_child()
+        while child is not None:
+            widgets.append(child)
+            child = child.get_next_sibling()
+    return found
+
+
+def left(refs):
+    """The types of what is still there after a while."""
+    end = time.monotonic() + 5
+    while any(r() for r in refs) and time.monotonic() < end:
+        wait(0.1)
+        gc.collect()
+    return Counter(type(r()).__name__ for r in refs if r() is not None)
+
+
+def open_preferences(window):
+    from vestigia.preferences import PreferencesDialog
+    dialog = PreferencesDialog(window)
+    dialog.present(window)
+    # libadwaita 1.5 forgets a close() that comes while it opens.
+    wait(0.4)
+    return dialog
+
+
+def close_dialog(dialog):
+    dialog.close()
+    run_until(lambda: dialog.get_parent() is None)
+
+
+@contextmanager
+def answers_held_back(account):
+    """The server answers `account` only once the event is set."""
+    gate = threading.Event()
+    http = account.http
+    real = http.request
+
+    def request(*args, **kwargs):
+        gate.wait(10)
+        return real(*args, **kwargs)
+    http.request = request
+    try:
+        yield gate
+    finally:
+        gate.set()
