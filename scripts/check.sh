@@ -57,7 +57,9 @@ schema=tests/data/gpx/gpx.xsd
 if [[ ! -f $schema ]]; then
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
-  if ! curl -fsSL --retry 3 -o "$tmp/gpx.xsd" https://www.topografix.com/GPX/1/1/gpx.xsd; then
+  # The time limits let a host that hangs reach the fallback, too.
+  if ! curl -fsSL --retry 3 --connect-timeout 10 --max-time 30 \
+      -o "$tmp/gpx.xsd" https://www.topografix.com/GPX/1/1/gpx.xsd; then
     echo "check: www.topografix.com not reachable, taking the schema from Ubuntu's pytrainer" >&2
     sudo apt-get update -q
     (cd "$tmp" && apt-get download -q pytrainer)
