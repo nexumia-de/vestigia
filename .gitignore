@@ -14,7 +14,7 @@ package-lock.json
 __pycache__/
 _build/
 .pytest_cache/
-# Shared package checked out by CI (tests.yml)
+# Shared package at the pinned commit, fetched by scripts/check.sh
 /.phosh-toolkit/
 # GPX 1.1 schema, downloaded for the tests (no licence to redistribute it)
 tests/data/gpx/gpx.xsd

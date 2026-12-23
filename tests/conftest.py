@@ -8,9 +8,10 @@ from pathlib import Path
 
 import pytest
 
-# The shared package from the sibling checkout (CI checks it out at the
-# commit the Flatpak manifest pins and sets PYTHONPATH).
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "phosh-toolkit" / "lib"))
+# The shared package from the sibling checkout, only as a fallback:
+# scripts/check.sh puts the commit the Flatpak manifest pins on PYTHONPATH
+# and that one must win, or the tests run against the toolkit's main.
+sys.path.append(str(Path(__file__).resolve().parents[2] / "phosh-toolkit" / "lib"))
 
 
 @pytest.fixture(autouse=True)
