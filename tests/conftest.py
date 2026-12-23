@@ -78,3 +78,26 @@ def mtls_server(pki):
     yield httpd
     httpd.shutdown()
     httpd.server_close()
+
+
+@pytest.fixture
+def memory_keyring(monkeypatch):
+    from vestigia import secrets
+    monkeypatch.setenv(secrets.MEMORY_ENV, "memory")
+
+
+@pytest.fixture(scope="session")
+def app():
+    """One application for all tests: a second one with the same id can't
+    register on the session bus. Needs a display."""
+    from gi.repository import Adw, Gtk
+
+    from vestigia.main import Application
+    application = Application()
+    application.register(None)
+    Adw.init()
+    # Under Xvfb the frame clock of an animation (a spinner) is always
+    # ready and starves the idle callbacks that deliver worker results
+    # (phosh_toolkit.tasks); the real compositor paces frames.
+    Gtk.Settings.get_default().props.gtk_enable_animations = False
+    yield application

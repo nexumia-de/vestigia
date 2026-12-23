@@ -19,40 +19,9 @@ from vestigia import secrets, settings  # noqa: E402
 from vestigia.account import Account  # noqa: E402
 from vestigia.api import recorded  # noqa: E402
 
+from ui import iterate, new_account, open_recorded_visit, visible_tag  # noqa: E402
 
-@pytest.fixture(autouse=True)
-def memory_keyring(monkeypatch):
-    monkeypatch.setenv(secrets.MEMORY_ENV, "memory")
-
-
-def new_account(configured=False, **kwargs):
-    account = Account(settings.Store(), secrets.Secrets(),
-                      recorded.RecordedHttp(**kwargs))
-    if configured:
-        account.save("https://dawarich.example.org", recorded.KEY)
-    return account
-
-
-@pytest.fixture(scope="module")
-def app():
-    """One application for all tests: a second one with the same id can't
-    register on the session bus."""
-    from vestigia.main import Application
-    application = Application()
-    application.register(None)
-    Adw.init()
-    # Under Xvfb the frame clock of an animation (a spinner) is always
-    # ready and starves the idle callbacks that deliver worker results
-    # (phosh_toolkit.tasks); the real compositor paces frames.
-    Gtk.Settings.get_default().props.gtk_enable_animations = False
-    yield application
-
-
-def iterate(times=20):
-    ctx = GLib.MainContext.default()
-    for _ in range(times):
-        while ctx.pending():
-            ctx.iteration(False)
+pytestmark = pytest.mark.usefixtures("memory_keyring")
 
 
 def test_setup_page_without_account(app):
@@ -63,11 +32,6 @@ def test_setup_page_without_account(app):
     page = window.nav.get_visible_page()
     assert page.get_tag() == "setup" and page.get_title() == "Connect to Dawarich"
     window.destroy()
-
-
-def visible_tag(window):
-    page = window.nav.get_visible_page()
-    return page.get_tag() if page else None
 
 
 def test_log_in_with_password(app):
@@ -448,22 +412,6 @@ def test_export_gpx(app, tmp_path):
     export.save(window, target, data)
     assert (tmp_path / "day.gpx").read_bytes() == data
     window.destroy()
-
-
-def open_recorded_visit(app):
-    from datetime import date
-
-    from vestigia.window import Window
-    account = new_account(configured=True)
-    window = Window(app, account)
-    window.present()
-    page = window.history
-    day = date.fromisoformat(recorded.DAY)
-    page.go(day)
-    run_until(lambda: page.current and page.current.day == day)
-    page.sidebar.visit_rows[0].emit("activated")
-    run_until(lambda: visible_tag(window) == "visit")
-    return window, account, page, window.nav.get_visible_page()
 
 
 def patches(account):

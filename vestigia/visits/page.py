@@ -2,6 +2,7 @@
 confirm or decline it, choose its place among the server's suggestions.
 Decline sits at the end of the page, away from the thumb."""
 from gi.repository import Adw, GLib, Gtk
+from phosh_toolkit import closing
 
 from vestigia.day import summary as text
 from vestigia.visits.actions import VisitActions
@@ -80,6 +81,8 @@ class VisitPage(Adw.NavigationPage):
         return GLib.SOURCE_REMOVE
 
     def _on_places(self, places, error):
+        if closing.closed(self):
+            return
         if error is not None or not places:
             self.places_group.set_description("No suggestions for this visit")
             return

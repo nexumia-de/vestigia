@@ -2,6 +2,7 @@
 that cannot be reached, another error (phosh-toolkit design guide:
 AdwStatusPage for empty and error states)."""
 from gi.repository import Adw, GObject, Gtk
+from phosh_toolkit.widgets import weakly
 
 from vestigia.account.errors import describe
 
@@ -19,10 +20,13 @@ class StateStack(Gtk.Stack):
         self.status = Adw.StatusPage(vexpand=True)
         self.retry_button = Gtk.Button(label="Retry", halign=Gtk.Align.CENTER)
         self.retry_button.add_css_class("pill")
-        self.retry_button.connect("clicked", lambda *_: self.emit("retry"))
+        self.retry_button.connect("clicked", weakly(self._on_retry))
         self.status.set_child(self.retry_button)
         self.add_named(self.status, "status")
         self.state = None
+
+    def _on_retry(self, *_):
+        self.emit("retry")
 
     def show_content(self):
         self.state = None

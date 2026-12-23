@@ -2,7 +2,7 @@
 cannot be undone through the API (a declined visit is gone, recorded in
 docs/dawarich-api.md), so it is sent only once its Undo toast has
 closed."""
-from phosh_toolkit import tasks
+from phosh_toolkit import closing, tasks
 
 from vestigia.account.errors import describe
 
@@ -19,7 +19,8 @@ class VisitActions:
         """The day's visits changed: fetch it again."""
         from vestigia.day import cache
         cache.forget(self.window.account.server_url, self.page.day)
-        self.page.load()
+        if not closing.closed(self.page):
+            self.page.load()
 
     def update(self, visit, toast, undo_fields, **fields):
         """PATCH `fields`; the toast's Undo sends `undo_fields`."""
@@ -57,7 +58,8 @@ class VisitActions:
 
         def undo():
             state["undone"] = True
-            self.page.show_day(self.page.current)
+            if not closing.closed(self.page):
+                self.page.show_day(self.page.current)
 
         def send():
             if state["undone"]:

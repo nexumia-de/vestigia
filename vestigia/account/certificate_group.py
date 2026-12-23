@@ -5,6 +5,7 @@ use what the group shows, so the first request of the setup already
 carries it."""
 from gi.repository import Adw, Gio, GLib, Gtk
 from phosh_toolkit import tls
+from phosh_toolkit.widgets import weakly
 
 NONE = "None"
 
@@ -29,14 +30,14 @@ class CertificateGroup(Adw.PreferencesGroup):
         self.row = Adw.ActionRow(title="Certificate")
         choose = Gtk.Button(label="Choose…", valign=Gtk.Align.CENTER)
         choose.add_css_class("flat")
-        choose.connect("clicked", self._on_choose)
+        choose.connect("clicked", weakly(self._on_choose))
         self.remove_button = Gtk.Button(icon_name="user-trash-symbolic",
                                         valign=Gtk.Align.CENTER,
                                         tooltip_text="Remove Certificate")
         self.remove_button.add_css_class("flat")
         self.remove_button.update_property([Gtk.AccessibleProperty.LABEL],
                                            ["Remove Certificate"])
-        self.remove_button.connect("clicked", self._on_remove)
+        self.remove_button.connect("clicked", weakly(self._on_remove))
         self.row.add_suffix(self.remove_button)
         self.row.add_suffix(choose)
         self.add(self.row)
@@ -49,7 +50,7 @@ class CertificateGroup(Adw.PreferencesGroup):
                                            margin_top=12)
             self.apply_button.add_css_class("pill")
             self.apply_button.add_css_class("suggested-action")
-            self.apply_button.connect("clicked", self._on_apply)
+            self.apply_button.connect("clicked", weakly(self._on_apply))
             self.add(self.apply_button)
         self._refresh()
 

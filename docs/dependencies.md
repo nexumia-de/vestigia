@@ -42,7 +42,8 @@ CI publishes the source bundle with each release.
 Only `lib/phosh_toolkit/` is installed; Vestigia uses `settings`
 (`JsonStore`, `app_dir`), `style` (light/dark), `keyring`, `http`,
 `tasks`, `location` (own position through the location portal),
-`feedback` (Report a Problem), `whats_new` and `release_notes` (what an
+`feedback` (Report a Problem), `closing` and `widgets` ([closed
+pages](closed-pages.md)), `whats_new` and `release_notes` (what an
 update brought) and, in tests, `testing`
 ([shared code](../../phosh-toolkit/docs/shared-connection.md#used-by)).
 GPL-3.0-or-later code may be combined with Vestigia's AGPL-3.0-or-later

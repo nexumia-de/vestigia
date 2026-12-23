@@ -1,6 +1,6 @@
 """Pushed page for the two-factor code after an e-mail login."""
 from gi.repository import Adw, Gtk
-from phosh_toolkit import tasks
+from phosh_toolkit import closing, tasks
 
 from vestigia.account.errors import describe
 
@@ -42,8 +42,13 @@ class OtpPage(Adw.NavigationPage):
         tasks.run(client.otp, self._done, self.challenge, code)
 
     def _done(self, login, error):
-        self.button.set_sensitive(True)
+        if closing.closed(self.setup):
+            return
+        if not closing.closed(self):
+            self.button.set_sensitive(True)
         if error is not None:
+            if closing.closed(self):
+                return
             self.banner.set_title(describe(error))
             self.banner.set_revealed(True)
             return

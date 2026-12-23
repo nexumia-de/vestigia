@@ -1,6 +1,7 @@
 """The day's summary and visits beside the map. Tapping a visit centres
 the map on it (and closes the sidebar on the phone)."""
 from gi.repository import Adw, GObject, Gtk
+from phosh_toolkit.widgets import weakly
 
 from vestigia.day import summary as text
 
@@ -36,6 +37,9 @@ class Sidebar(Adw.Bin):
         row.add_css_class("property")
         return row
 
+    def _on_visit(self, _row, visit):
+        self.emit("visit-activated", visit)
+
     def show_day(self, day):
         s = day.summary or {}
         self.distance_row.set_subtitle(text.distance(s) or "—")
@@ -51,7 +55,7 @@ class Sidebar(Adw.Bin):
                 when = f"Suggested · {when}"
             row = Adw.ActionRow(title=visit.name, activatable=True, subtitle=when)
             row.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
-            row.connect("activated", lambda _r, v=visit: self.emit("visit-activated", v))
+            row.connect("activated", weakly(self._on_visit), visit)
             self.visits_group.add(row)
             self.visit_rows.append(row)
         self.visits_group.set_description("" if day.visits else "No visits on this day")
