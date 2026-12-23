@@ -2,6 +2,7 @@
 how long they stay on the phone; optionally the same settings as on the
 user's other devices through the Dawarich account."""
 from gi.repository import Adw, GLib, Gtk
+from phosh_toolkit.widgets import weakly
 
 from vestigia.tracker import config
 from vestigia.tracker.target import BASIC, BEARER, NONE, OVERLAND, OWNTRACKS
@@ -95,7 +96,7 @@ class TrackingPage(Adw.PreferencesPage):
             title="Start at Login",
             subtitle="Tracking that was on goes on after a restart",
             active=s.autostart)
-        self.autostart_row.connect("notify::active", self._on_autostart)
+        self.autostart_row.connect("notify::active", weakly(self._on_autostart))
         background.add(self.awake_row)
         background.add(self.autostart_row)
         self.add(background)
@@ -112,15 +113,16 @@ class TrackingPage(Adw.PreferencesPage):
         storage.add(self.sync_row)
         self.add(storage)
 
+        changed = weakly(self._changed)
         for row in (self.mode_row, self.target_row, self.protocol_row, self.auth_row):
-            row.connect("notify::selected", self._changed)
+            row.connect("notify::selected", changed)
         for row in (self.distance_row, self.interval_row, self.accuracy_row,
                     self.batch_row, self.keep_row):
-            row.connect("notify::value", self._changed)
+            row.connect("notify::value", changed)
         for row in (self.auto_row, self.sync_row, self.awake_row):
-            row.connect("notify::active", self._changed)
+            row.connect("notify::active", changed)
         for row in (self.url_row, self.user_row, self.secret_row):
-            row.connect("changed", self._changed)
+            row.connect("changed", changed)
         self._update_custom()
         sync.pull(self.account, self.store, self._pulled)
 

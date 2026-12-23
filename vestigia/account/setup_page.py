@@ -4,7 +4,7 @@ optional client certificate for a server behind mutual TLS (toolkit
 design P10: most wanted first). The form scrolls for the on-screen
 keyboard; no field is focused when it opens."""
 from gi.repository import Adw, GLib, Gtk
-from phosh_toolkit import tasks, tls
+from phosh_toolkit import closing, tasks, tls
 from vestigia.account.certificate_group import CertificateGroup
 from vestigia.account.errors import describe
 from vestigia.account.otp_page import OtpPage
@@ -127,6 +127,8 @@ class SetupPage(Adw.NavigationPage):
         tasks.run(work, lambda login, error: self._logged_in(server, login, error))
 
     def _logged_in(self, server, login, error):
+        if closing.closed(self):
+            return
         self.busy(False)
         if error is not None:
             self.show_error(describe(error))
@@ -157,6 +159,9 @@ class SetupPage(Adw.NavigationPage):
             return client.me()
 
         def done(user, error):
+            # Log Out's Undo brought the old account back meanwhile.
+            if closing.closed(self):
+                return
             self.busy(False)
             if error is not None:
                 self.show_error(describe(error))

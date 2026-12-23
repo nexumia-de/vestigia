@@ -56,5 +56,7 @@ class Account:
 
     def restore(self, saved):
         server_url, api_key, email = saved
+        # A sign-in tried meanwhile may have left another one, or none.
+        self.certificate.load()
         if server_url and api_key:
             self.save(server_url, api_key, email)

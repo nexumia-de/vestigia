@@ -49,7 +49,8 @@ error kinds are the same.
   lost with a locked keyring) is not fatal: the app starts without it and
   the preferences row says "Can't be used: …".
 - **Log out keeps the certificate.** It belongs to the server, not to the
-  account; the setup page shows it again.
+  account; the setup page shows it again. Undo presents the saved one
+  again, whatever a sign-in tried in between.
 
 # Which requests carry it
 

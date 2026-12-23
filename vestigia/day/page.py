@@ -8,7 +8,7 @@ not a nested navigation split view (rule 9)."""
 from datetime import date, datetime, timedelta
 
 from gi.repository import Adw, GLib, GObject, Gtk
-from phosh_toolkit import tasks, widgets
+from phosh_toolkit import closing, tasks, widgets
 
 from vestigia import NAME
 from vestigia.day import cache, marks, model
@@ -100,7 +100,7 @@ class DayPage(Adw.NavigationPage):
         tracker = window.tracker
         self._handlers = [tracker.connect("changed", self._on_tracker),
                           tracker.connect("point", self._on_point)]
-        self.connect("destroy", self._disconnect)
+        self.connect("notify::parent", self._on_parent)
         self._on_tracker(tracker)
         self.connect("shown", lambda *_: self._fit())
         self.load()
@@ -115,7 +115,7 @@ class DayPage(Adw.NavigationPage):
     def _on_month_shown(self, bar, year, month):
         """Mark the days with data of the month the calendar shows."""
         def done(result, error):
-            if error is None:
+            if error is None and not closing.closed(self):
                 self._tracked, days = result
                 self.bar.mark(year, month, days)
 
@@ -147,7 +147,7 @@ class DayPage(Adw.NavigationPage):
 
     def _loaded(self, period, server, saved, result, error):
         self._loading -= 1
-        if period != self.period():
+        if closing.closed(self) or period != self.period():
             return
         self.spinner.set_visible(False)
         if error is not None:
@@ -191,10 +191,15 @@ class DayPage(Adw.NavigationPage):
         self._show_live()
         self._fit()
 
-    def _disconnect(self, *_):
+    def _on_parent(self, *_):
+        """Taken out of the window: the tracker lives on and lets go of
+        the page; the map asks for no more positions."""
+        if self.get_parent() is not None:
+            return
         for handler in self._handlers:
             self.window.tracker.disconnect(handler)
         self._handlers = []
+        self.map.stop()
 
     def _on_record(self, button):
         tracker = self.window.tracker
@@ -268,7 +273,7 @@ class DayPage(Adw.NavigationPage):
         return GLib.SOURCE_REMOVE
 
     def _fit(self):
-        if self.current is None:
+        if closing.closed(self) or self.current is None:
             return
         box = self.current.bounds
         positions = self.current.positions()

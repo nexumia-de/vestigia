@@ -5,6 +5,7 @@ thumb reach (phosh-toolkit adaptive rule 10): four targets at most."""
 from datetime import date
 
 from gi.repository import Adw, GLib, GObject, Gtk
+from phosh_toolkit.widgets import weakly
 
 from vestigia.day import period as periods
 
@@ -37,18 +38,18 @@ class DayBar(Adw.Bin):
         for span in periods.SPANS:
             button = Gtk.ToggleButton(label=NAMES[span][0], group=group)
             group = group or button
-            button.connect("toggled", self._on_span, span)
+            button.connect("toggled", weakly(self._on_span), span)
             spans.append(button)
             self.span_buttons[span] = button
         content.append(spans)
         self.calendar = Gtk.Calendar()
         self._selecting = False
-        self.calendar.connect("day-selected", self._on_calendar)
+        self.calendar.connect("day-selected", weakly(self._on_calendar))
         for signal in ("next-month", "prev-month", "next-year", "prev-year"):
-            self.calendar.connect(signal, lambda *_: self._month_shown())
+            self.calendar.connect(signal, weakly(self._month_shown))
         content.append(self.calendar)
         popover = Gtk.Popover(child=content)
-        popover.connect("show", lambda *_: self._month_shown())
+        popover.connect("show", weakly(self._month_shown))
         self.date_button = Gtk.MenuButton(popover=popover,
                                           tooltip_text="Choose a Day")
         self.date_button.add_css_class("flat")
@@ -67,8 +68,11 @@ class DayBar(Adw.Bin):
         button = Gtk.Button(icon_name=icon)
         button.set_size_request(48, 48)
         button.add_css_class("flat")
-        button.connect("clicked", lambda *_: self.emit("step", step))
+        button.connect("clicked", weakly(self._on_step), step)
         return button
+
+    def _on_step(self, _button, step):
+        self.emit("step", step)
 
     def show_period(self, period, today=None):
         today = today or date.today()
@@ -95,7 +99,7 @@ class DayBar(Adw.Bin):
         for day in days:
             self.calendar.mark_day(day)
 
-    def _month_shown(self):
+    def _month_shown(self, *_):
         self.calendar.clear_marks()
         self.emit("month-shown", self.calendar.props.year,
                   self.calendar.props.month + 1)

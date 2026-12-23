@@ -8,6 +8,7 @@ import gi
 gi.require_version("Shumate", "1.0")
 from gi.repository import GLib, Gtk, Shumate  # noqa: E402
 from phosh_toolkit.location import Location  # noqa: E402
+from phosh_toolkit.widgets import weakly  # noqa: E402
 
 from vestigia import USER_AGENT  # noqa: E402
 from vestigia.map import fit  # noqa: E402
@@ -54,7 +55,7 @@ class MapView(Gtk.Overlay):
         # GtkOverlay is final, so its size_allocate cannot be overridden;
         # an empty drawing area over the map reports size changes.
         sizer = Gtk.DrawingArea(can_target=False, hexpand=True, vexpand=True)
-        sizer.connect("resize", self._on_resize)
+        sizer.connect("resize", weakly(self._on_resize))
         self.add_overlay(sizer)
         self.tracks = []
         self.live = []
@@ -67,7 +68,7 @@ class MapView(Gtk.Overlay):
                 flags=Gtk.EventControllerScrollFlags.BOTH_AXES)):
             controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
             signal = "pressed" if isinstance(controller, Gtk.GestureClick) else "scroll"
-            controller.connect(signal, self._on_touch)
+            controller.connect(signal, weakly(self._on_touch))
             self.simple.add_controller(controller)
         self.markers = Shumate.MarkerLayer.new(self.viewport)
         self.map.add_layer(self.markers)
@@ -75,8 +76,8 @@ class MapView(Gtk.Overlay):
         self.map.add_layer(self.me_layer)
         self.me = None
         self.location = Location(LOCATION_DISTANCE_M)
-        self.location.connect("changed", self._on_location)
-        self.location.connect("failed", self._on_location_failed)
+        self.location.connect("changed", weakly(self._on_location))
+        self.location.connect("failed", weakly(self._on_location_failed))
         self._follow = False
 
         self.locate_button = Gtk.Button(
@@ -88,7 +89,7 @@ class MapView(Gtk.Overlay):
         self.locate_button.update_property([Gtk.AccessibleProperty.LABEL],
                                            ["Show My Location"])
         self.locate_button.set_size_request(48, 48)
-        self.locate_button.connect("clicked", self._on_locate)
+        self.locate_button.connect("clicked", weakly(self._on_locate))
         self.add_overlay(self.locate_button)
 
     # Tracks and markers

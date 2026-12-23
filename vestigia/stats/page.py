@@ -4,7 +4,7 @@ colour), and the countries and cities of that year."""
 import calendar
 
 from gi.repository import Adw, Gtk
-from phosh_toolkit import tasks, widgets
+from phosh_toolkit import closing, tasks, widgets
 
 from vestigia.account.errors import describe
 from vestigia.stats import model
@@ -64,6 +64,8 @@ class StatsPage(Adw.NavigationPage):
         tasks.run(window.account.client().stats, self._on_stats)
 
     def _on_stats(self, stats, error):
+        if closing.closed(self):
+            return
         if error is not None:
             self.error.set_description(describe(error))
             self.stack.set_visible_child_name("error")
@@ -105,6 +107,8 @@ class StatsPage(Adw.NavigationPage):
                   lambda result, error: self._on_places(year, result, error))
 
     def _on_places(self, year, result, error):
+        if closing.closed(self):
+            return
         for row in self.place_rows:
             self.places.remove(row)
         self.place_rows = []

@@ -1,6 +1,7 @@
 """The window: one navigation view (swipe back everywhere). Its root is
 the account setup until an account is saved, then the history."""
 from gi.repository import Adw, Gio, Gtk
+from phosh_toolkit import closing
 
 from vestigia import NAME
 
@@ -21,6 +22,9 @@ class Window(Adw.ApplicationWindow):
         self.tracker = tracker
         self.tracking_store = tracker.settings_store
         self.nav = Adw.NavigationView(vexpand=True)
+        # Frees closed pages and dialogs (phosh-toolkit docs/closed-pages.md).
+        self.closer = closing.Closer("vestigia")
+        self.closer.follow(self, self.nav)
         # The keyring is locked or missing: the key lives only in memory.
         self.keyring_banner = Adw.Banner(
             title="The API key is kept only until Travel Log closes: "
@@ -55,14 +59,15 @@ class Window(Adw.ApplicationWindow):
 
     def show_setup(self, message=""):
         from vestigia.account.setup_page import SetupPage
-        self.nav.replace([SetupPage(self, message)])
+        self.history = None
+        self.closer.replace(self.nav, [SetupPage(self, message)])
 
     def show_history(self, day=None):
         from phosh_toolkit import tasks
 
         from vestigia.day.page import DayPage
         self.history = DayPage(self, day)
-        self.nav.replace([self.history])
+        self.closer.replace(self.nav, [self.history])
         client = self.account.client()
         tasks.run(client.health, self._on_health)
         if not self.account.email:
@@ -70,7 +75,7 @@ class Window(Adw.ApplicationWindow):
 
     def _on_health(self, version, error):
         from vestigia.api.client import TOO_OLD
-        if getattr(error, "kind", "") == TOO_OLD:
+        if getattr(error, "kind", "") == TOO_OLD and self.history is not None:
             self.history.server_banner.set_title(str(error))
             self.history.server_banner.set_revealed(True)
 

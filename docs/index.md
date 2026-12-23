@@ -21,6 +21,7 @@ Change history is in [log.d](log.d/), one file per change; entries up to
 * [Tracking](tracking.md) - Location portal, filter, SQLite store, uploader with standard protocols, GPX export; open problems of background operation on Phosh.
 * [Client certificate](client-certificate.md) - Mutual TLS for a server behind a proxy: where the certificate and its password are kept, which requests carry it, what is not covered.
 * [Visual design](design.md) - Stock libadwaita with the track-violet accent and why, the screens, the review checklist.
+* [Closed pages](closed-pages.md) - How closed pages and dialogs are freed, and what a new page or widget has to observe.
 
 # Development
 

@@ -3,6 +3,7 @@ certificate, the style (Follow System, Light, Dark) and the tracking
 settings."""
 from gi.repository import Adw, Gtk
 from phosh_toolkit.style import style_row
+from phosh_toolkit.widgets import weakly
 
 from vestigia.account.certificate_group import CertificateGroup
 
@@ -16,7 +17,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         page.add(self._account_group())
         if window.account.configured:
             self.certificate_group = CertificateGroup(
-                window, window.account.certificate, self._on_certificate)
+                window, window.account.certificate, weakly(self._on_certificate))
             page.add(self.certificate_group)
         appearance = Adw.PreferencesGroup(title="Appearance")
         self.style_row = style_row(window.settings.style, self._on_style)
@@ -52,15 +53,14 @@ class PreferencesDialog(Adw.PreferencesDialog):
         is hidden behind the dialog."""
         toast = Adw.Toast(title=message)
         if undo is not None:
-            def on_undo(*_):
-                undo()
-                self._reload_day()
             toast.set_button_label("Undo")
-            toast.connect("button-clicked", on_undo)
+            toast.connect("button-clicked", lambda *_: undo())
+            # The dialog holds the toast until it is gone.
+            toast.connect("button-clicked", weakly(self._reload_day))
         self.add_toast(toast)
         self._reload_day()
 
-    def _reload_day(self):
+    def _reload_day(self, *_):
         if self.window.history is not None:
             self.window.history.load()
 
