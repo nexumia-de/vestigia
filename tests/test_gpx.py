@@ -1,8 +1,6 @@
 """GPX export of the real recording, validated against the GPX 1.1
 schema with xmllint. The schema is downloaded, not committed (it carries
-no licence): CI fetches it; locally run
-
-    curl -fsSL -o tests/data/gpx/gpx.xsd https://www.topografix.com/GPX/1/1/gpx.xsd
+no licence); scripts/check.sh fetches it when it is missing.
 """
 import subprocess
 import xml.etree.ElementTree as ET

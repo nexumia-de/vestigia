@@ -15,7 +15,7 @@ generated: { by: claude-code/2.1.311, at: 2026-10-27T16:30:00Z }
 | `dawarich.app` | Dawarich documentation (docs only); proxy `403` on 2026-10-27 even after `*.dawarich.app` was allowed: the wildcard does not cover the bare domain |
 | `github.com` | Dawarich source (read with git; the session proxy serves anonymous clones of public repositories), Flatpak sources |
 | `owntracks.org` | OwnTracks booklet (docs only; read from its GitHub repository instead); proxy `403` on 2026-10-27, also after `*.owntracks.org` was allowed (bare domain) |
-| `www.topografix.com` | GPX 1.1 schema, downloaded for `tests/test_gpx.py` (CI and locally); answered on 2026-10-27 and 2026-11-22 |
+| `www.topografix.com` | GPX 1.1 schema, downloaded by `scripts/check.sh` for `tests/test_gpx.py`; answered on 2026-10-27 and 2026-11-22, proxy `403` on 2026-12-23. Without it the script takes the copy in Ubuntu's package `pytrainer` |
 | `download.gnome.org` | libshumate source archive for the Flatpak build; answered on 2026-10-27 |
 
 Plus the toolkit's needs (Flathub, apt, GitHub). In a cloud agent
@@ -87,11 +87,27 @@ volume from before then is not usable: wipe it with the command above.
 
 # Building and checking the app
 
-Checked on 2026-11-16 in the cloud container:
+Before every push:
 
-- Tests: `xvfb-run -a /usr/bin/python3.12 -m pytest -q` (Ubuntu's
-  `python3-pytest`; the default `python3` has no `gi`). Without a
-  display `tests/test_ui.py` is skipped.
+```sh
+scripts/check.sh
+```
+
+It is what CI's `test` job runs: it installs missing apt packages,
+fetches phosh-toolkit at the commit the manifest pins into
+`.phosh-toolkit/`, validates the metadata, downloads the GPX 1.1 schema
+when it is missing and runs the tests under Xvfb in a D-Bus session of
+their own. Arguments go to pytest (`scripts/check.sh tests/test_gpx.py`).
+Shared description, also of what it does not cover:
+[check command](../../phosh-toolkit/docs/check-command.md). Checked on
+2026-12-23 in the cloud container, as root.
+
+pytest started by hand uses the sibling checkout `../phosh-toolkit`
+(usually its `main`, not the pin) unless `PYTHONPATH` names another
+copy, and skips `tests/test_ui.py` without a display.
+
+Further checks, from 2026-11-16 in the cloud container:
+
 - `reuse lint` needs reuse 4 or newer for `REUSE.toml`; Ubuntu 24.04's
   `reuse` 2.1 reports every file as unlicensed. A venv with
   `pip install reuse` (6.3.0) passes.
