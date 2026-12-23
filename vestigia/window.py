@@ -22,9 +22,12 @@ class Window(Adw.ApplicationWindow):
         self.tracker = tracker
         self.tracking_store = tracker.settings_store
         self.nav = Adw.NavigationView(vexpand=True)
-        # Frees closed pages and dialogs (phosh-toolkit docs/closed-pages.md).
+        # Frees closed pages and dialogs, and the window itself: while it
+        # tracks the app runs on without one (docs/closed-pages.md).
         self.closer = closing.Closer("vestigia")
         self.closer.follow(self, self.nav)
+        self.closer.free_window(self)
+        self.connect("unrealize", lambda window: tracker.forget_window(window))
         # The keyring is locked or missing: the key lives only in memory.
         self.keyring_banner = Adw.Banner(
             title="The API key is kept only until Travel Log closes: "
@@ -75,6 +78,8 @@ class Window(Adw.ApplicationWindow):
 
     def _on_health(self, version, error):
         from vestigia.api.client import TOO_OLD
+        if closing.closed(self):
+            return
         if getattr(error, "kind", "") == TOO_OLD and self.history is not None:
             self.history.server_banner.set_title(str(error))
             self.history.server_banner.set_revealed(True)
@@ -87,7 +92,11 @@ class Window(Adw.ApplicationWindow):
 
     def key_rejected(self):
         """The server no longer accepts the key (deleted or renewed):
-        forget it and ask again; the address stays."""
+        forget it and ask again; the address stays. A closed window leaves
+        that to the next one, which asks the server itself and can say why:
+        its late answer could take away a key saved meanwhile."""
+        if closing.closed(self):
+            return
         if self.nav.get_visible_page() and \
                 self.nav.get_visible_page().get_tag() == "setup":
             return
@@ -95,6 +104,9 @@ class Window(Adw.ApplicationWindow):
         self.show_setup("The server rejected the API key. Sign in again.")
 
     def connected(self, persistent):
+        """The account was saved, maybe after the window was closed."""
+        if closing.closed(self):
+            return
         self.show_keyring_state(persistent)
         self.show_history()
 
@@ -132,11 +144,18 @@ class Window(Adw.ApplicationWindow):
         export_day(self, day)
 
     def toast(self, title):
+        if closing.closed(self):
+            return
         self.toasts.add_toast(Adw.Toast(title=title))
 
     def toast_with_undo(self, title, undo=None, on_dismissed=None):
         """A toast; with `undo`, an Undo button. `on_dismissed` runs when
-        it closes, whether or not Undo was pressed."""
+        it closes, whether or not Undo was pressed, also because the
+        window was closed; without a window it runs at once."""
+        if closing.closed(self):
+            if on_dismissed is not None:
+                on_dismissed()
+            return None
         toast = Adw.Toast(title=title)
         if undo is not None:
             toast.set_button_label("Undo")

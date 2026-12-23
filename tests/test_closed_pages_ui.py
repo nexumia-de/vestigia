@@ -2,13 +2,8 @@
 recorded answers, closed as the user does, and then nothing may hold it.
 What this does not show: the memory of a phone, the GTK of the GNOME
 runtime. Needs a display."""
-import gc
 import os
-import sys
-import threading
-import time
 import weakref
-from collections import Counter
 from datetime import date
 
 import pytest
@@ -25,21 +20,13 @@ from phosh_toolkit.testing import run_until  # noqa: E402
 
 from vestigia.api import recorded  # noqa: E402
 
-from ui import new_account, visible_tag  # noqa: E402
+from ui import (answers_held_back, close_dialog, left, new_account,  # noqa: E402
+                open_preferences, parts, shown, visible_tag, wait)
 
-pytestmark = pytest.mark.usefixtures("memory_keyring")
+pytestmark = pytest.mark.usefixtures("memory_keyring", "no_errors_in_callbacks")
 
 DAY = date.fromisoformat(recorded.DAY)
 TIMES = 3
-
-
-@pytest.fixture(autouse=True)
-def no_errors_in_callbacks(monkeypatch):
-    """A handler or a late answer that fails only prints its error."""
-    errors = []
-    monkeypatch.setattr(sys, "excepthook", lambda *error: errors.append(error[1]))
-    yield
-    assert not errors
 
 
 @pytest.fixture
@@ -56,51 +43,8 @@ def window(app):
 @pytest.fixture
 def slow(window):
     """Holds the server's answers back until `slow.set()`."""
-    gate = threading.Event()
-    http = window.account.http
-    real = http.request
-
-    def request(*args, **kwargs):
-        gate.wait(10)
-        return real(*args, **kwargs)
-    http.request = request
-    yield gate
-    gate.set()
-
-
-def shown(window):
-    """The history page with the recorded day."""
-    page = window.history
-    run_until(lambda: page.current is not None and page._loading == 0)
-    return page
-
-
-def wait(seconds):
-    end = time.monotonic() + seconds
-    run_until(lambda: time.monotonic() > end)
-
-
-def parts(widget):
-    """Weak references to `widget` and those in it that hold Python data
-    (the map, the day bar); the others have no Python object to watch."""
-    found, widgets = [], [widget]
-    for parent in widgets:      # grows
-        if vars(parent):
-            found.append(weakref.ref(parent))
-        child = parent.get_first_child()
-        while child is not None:
-            widgets.append(child)
-            child = child.get_next_sibling()
-    return found
-
-
-def left(refs):
-    """The types of what is still there after a while."""
-    end = time.monotonic() + 5
-    while any(r() for r in refs) and time.monotonic() < end:
-        wait(0.1)
-        gc.collect()
-    return Counter(type(r()).__name__ for r in refs if r() is not None)
+    with answers_held_back(window.account) as gate:
+        yield gate
 
 
 def statistics(window):
@@ -161,20 +105,6 @@ def test_statistics_closed_before_the_places_are_freed(window, slow):
     assert not left(refs)
 
 
-def open_preferences(window):
-    from vestigia.preferences import PreferencesDialog
-    dialog = PreferencesDialog(window)
-    dialog.present(window)
-    # libadwaita 1.5 forgets a close() that comes while it opens.
-    wait(0.4)
-    return dialog
-
-
-def close(dialog):
-    dialog.close()
-    run_until(lambda: dialog.get_parent() is None)
-
-
 def test_closed_preferences_are_freed(window):
     from vestigia.tracker import config
     store = window.tracking_store
@@ -188,7 +118,7 @@ def test_closed_preferences_are_freed(window):
     for _ in range(TIMES):
         dialog = open_preferences(window)
         refs += parts(dialog)
-        close(dialog)
+        close_dialog(dialog)
         del dialog
     assert not left(refs)
     # The rows went without the page taking that for the user's changes.
@@ -201,7 +131,7 @@ def test_preferences_closed_with_a_change_still_send_it(window):
     dialog = open_preferences(window)
     refs = parts(dialog)
     dialog.tracking_page.distance_row.set_value(70)
-    close(dialog)
+    close_dialog(dialog)
     del dialog
     assert window.tracking_store.load().distance == 70
     assert not left(refs)
@@ -212,7 +142,7 @@ def test_preferences_closed_with_a_change_still_send_it(window):
 def test_preferences_closed_before_their_answer_are_freed(window, slow):
     dialog = open_preferences(window)
     refs = parts(dialog)
-    close(dialog)
+    close_dialog(dialog)
     del dialog
     slow.set()
     assert not left(refs)
@@ -229,7 +159,7 @@ def test_preferences_closed_with_an_undo_toast_are_freed(window, pki):
     del group
     wait(0.1)
     refs = parts(dialog)
-    close(dialog)
+    close_dialog(dialog)
     del dialog
     assert not left(refs)
 
@@ -241,7 +171,7 @@ def test_about_is_freed(app, window):
         dialog.present(window)
         wait(0.4)
         refs.append(weakref.ref(dialog))
-        close(dialog)
+        close_dialog(dialog)
         del dialog
     assert not left(refs)
 

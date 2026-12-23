@@ -96,7 +96,18 @@ class SetupPage(Adw.NavigationPage):
             return False
         return True
 
+    @property
+    def waiting(self):
+        """The window was closed while the server checks the sign-in: it
+        still counts, so the page keeps its fields until the answer came
+        (phosh_toolkit.closing). Not in an open window, where Log Out's
+        Undo took the page away: that sign-in is dropped."""
+        return self._busy and closing.closed(self.window)
+
+    _busy = False
+
     def busy(self, busy):
+        self._busy = busy
         for widget in (self.login_button, self.key_button, self.url_row,
                        self.email_row, self.password_row, self.key_row,
                        self.certificate):
@@ -133,7 +144,9 @@ class SetupPage(Adw.NavigationPage):
         if error is not None:
             self.show_error(describe(error))
         elif login.challenge:
-            self.window.nav.push(OtpPage(self, server, login.challenge))
+            # Without the window nobody can enter the code.
+            if not closing.closed(self.window):
+                self.window.nav.push(OtpPage(self, server, login.challenge))
         else:
             self.verify(server, login.api_key)
 
@@ -166,6 +179,8 @@ class SetupPage(Adw.NavigationPage):
             if error is not None:
                 self.show_error(describe(error))
                 return
+            if closing.closed(self.window) and self.account.configured:
+                return      # signed in from the next window meanwhile
             self.password_row.set_text("")
             self.key_row.set_text("")
             try:

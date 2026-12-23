@@ -86,6 +86,15 @@ def memory_keyring(monkeypatch):
     monkeypatch.setenv(secrets.MEMORY_ENV, "memory")
 
 
+@pytest.fixture
+def no_errors_in_callbacks(monkeypatch):
+    """A handler or a late answer that fails only prints its error."""
+    errors = []
+    monkeypatch.setattr(sys, "excepthook", lambda *error: errors.append(error[1]))
+    yield
+    assert not errors
+
+
 @pytest.fixture(scope="session")
 def app():
     """One application for all tests: a second one with the same id can't

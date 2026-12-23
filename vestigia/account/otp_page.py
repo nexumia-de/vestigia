@@ -39,11 +39,13 @@ class OtpPage(Adw.NavigationPage):
             return
         client = self.setup.account.client(self.server, api_key="")
         self.button.set_sensitive(False)
+        self.setup.busy(True)
         tasks.run(client.otp, self._done, self.challenge, code)
 
     def _done(self, login, error):
         if closing.closed(self.setup):
             return
+        self.setup.busy(False)
         if not closing.closed(self):
             self.button.set_sensitive(True)
         if error is not None:
