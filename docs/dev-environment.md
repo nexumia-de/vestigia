@@ -96,8 +96,12 @@ scripts/check.sh
 It is what CI's `test` job runs: it installs missing apt packages,
 fetches phosh-toolkit at the commit the manifest pins into
 `.phosh-toolkit/`, validates the metadata, downloads the GPX 1.1 schema
-when it is missing and runs the tests under Xvfb in a D-Bus session of
-their own. Arguments go to pytest (`scripts/check.sh tests/test_gpx.py`).
+when it is missing and runs the tests through the toolkit's
+`scripts/test-session.sh`: under Xvfb, with a D-Bus session and a private
+`XDG_RUNTIME_DIR` of their own, so it is safe inside a real desktop or
+Phosh session. Do not run the tests there with `dbus-run-session` alone
+([why](../../phosh-toolkit/docs/check-command.md#the-session-of-the-tests)).
+Arguments go to pytest (`scripts/check.sh tests/test_gpx.py`).
 Shared description, also of what it does not cover:
 [check command](../../phosh-toolkit/docs/check-command.md). Checked on
 2026-12-23 in the cloud container, as root.

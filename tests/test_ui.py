@@ -1,5 +1,5 @@
 """The window, preferences and About dialog through the real widgets.
-Needs a display (scripts/check.sh runs pytest under xvfb-run)."""
+Needs a display (scripts/check.sh runs pytest under Xvfb)."""
 import os
 
 import pytest
