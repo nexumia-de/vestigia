@@ -360,6 +360,25 @@ def test_undo_wins_over_a_sign_in_that_still_runs(window, slow, sign_in):
     assert visible_tag(window) == "history"
 
 
+def test_undo_after_log_out_presents_the_saved_certificate(window, slow, pki):
+    """The sign-in that Undo drops was tried without the certificate; the
+    old account needs it again."""
+    from phosh_toolkit.testing import P12_PASSWORD
+    account = window.account
+    account.certificate.save((pki / "client.p12").read_bytes(), P12_PASSWORD)
+    saved = (account.server_url, recorded.KEY, "demo@vestigia.test")
+    window.log_out()
+    window.nav.get_visible_page().certificate.remove_button.emit("clicked")
+    with_key(window, slow)
+    assert account.http.certificate is None
+    window._undo_log_out(saved)
+    assert account.http.certificate is not None
+    wait(0.2)
+    slow.set()
+    shown(window)
+    assert account.certificate.saved and account.http.certificate is not None
+
+
 def test_a_code_page_closed_before_its_answer_is_freed(window, slow):
     window.log_out()
     otp = ask_for_code(window, slow)
