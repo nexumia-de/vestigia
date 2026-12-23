@@ -162,16 +162,23 @@ def test_preferences_keep_style(app):
 def test_actions(app):
     for name in ("about", "preferences", "quit", "toggle-tracking",
                  "stop-tracking", "export-gpx", "show-summary",
-                 "report-problem"):
+                 "report-problem", "whats-new"):
         assert app.lookup_action(name) is not None
 
 
-def test_report_a_problem_is_in_the_menu(app):
+def test_menu_ends_with_report_whats_new_and_about(app):
     from vestigia.window import Window
     menu = Window(app, new_account()).menu_model()
     actions = [menu.get_item_attribute_value(i, "action").get_string()
                for i in range(menu.get_n_items())]
-    assert actions.index("app.report-problem") == actions.index("app.about") - 1
+    assert actions[-3:] == ["app.report-problem", "app.whats-new", "app.about"]
+
+
+def test_about_has_the_newest_release_notes(app):
+    from vestigia import VERSION
+    dialog = app.about_dialog()
+    assert dialog.get_release_notes_version() == VERSION
+    assert "<li>" in dialog.get_release_notes()
 
 
 def test_about_issue_link_is_the_filled_form(app):

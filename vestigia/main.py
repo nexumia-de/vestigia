@@ -13,6 +13,9 @@ from vestigia import (APP_ID, NAME, NIGHTLY, REPO_URL,  # noqa: E402
 
 log = logging.getLogger("vestigia")
 REPO = "nexumia-de/vestigia"
+# The release notes for a run without installation.
+SOURCE_METAINFO = Path(__file__).resolve().parent.parent / "data" / \
+    "de.nexumia.Vestigia.metainfo.xml"
 
 
 class Application(Adw.Application):
@@ -74,11 +77,15 @@ class Application(Adw.Application):
         # goes to the app's own keyring, which tests and demo mode keep in
         # memory. It has its own HTTP client: the account's one presents
         # the client certificate for the Dawarich server.
-        from phosh_toolkit import feedback, http
+        from phosh_toolkit import feedback, http, whats_new
         feedback.install(self, repo=REPO, app_name=NAME,
                          version=VERSION_LABEL,
                          keyring=self.account.secrets.keyring,
                          client=http.Client(USER_AGENT))
+        # What an update brought; demo mode keeps its own last version.
+        self.whats_new = whats_new.install(
+            self, source=SOURCE_METAINFO,
+            state=demo.folder() / "whats-new.json" if demo.enabled() else None)
 
     def do_command_line(self, command_line):
         if command_line.get_options_dict().contains("background"):
@@ -101,6 +108,7 @@ class Application(Adw.Application):
                 window.add_css_class("devel")
         window.present()
         self.resume_tracking(window)
+        self.whats_new.announce(window.toasts.add_toast)
 
     def _window(self):
         return self.props.active_window
@@ -147,7 +155,7 @@ class Application(Adw.Application):
         self.about_dialog().present(self._window())
 
     def about_dialog(self):
-        from phosh_toolkit import feedback
+        from phosh_toolkit import feedback, release_notes
         dialog = Adw.AboutDialog(
             application_name=NAME,
             application_icon=APP_ID,
@@ -160,6 +168,7 @@ class Application(Adw.Application):
                      "Not affiliated with Dawarich.",
         )
         dialog.add_link("Support Development", SUPPORT_URL)
+        release_notes.add_to(dialog, APP_ID, SOURCE_METAINFO)
         return dialog
 
 

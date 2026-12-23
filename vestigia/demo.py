@@ -18,15 +18,19 @@ def enabled():
     return bool(os.environ.get(ENV))
 
 
+def folder():
+    """Where demo mode keeps its files instead of the real ones."""
+    return settings.app_dir("cache", "vestigia") / "demo"
+
+
 def account():
     """(Account, first day) for demo mode."""
     os.environ[secrets.MEMORY_ENV] = "memory"
-    folder = settings.app_dir("cache", "vestigia") / "demo"
-    store = settings.Store(folder / "settings.json")
+    store = settings.Store(folder() / "settings.json")
     http = recorded.RecordedHttp(os.environ[ENV])
     # Its own certificate file: Preferences must not replace or remove
     # the real one.
     result = Account(store, secrets.Secrets(), http,
-                     certificate_path=folder / "client-certificate")
+                     certificate_path=folder() / "client-certificate")
     result.save(SERVER, recorded.KEY, "demo@vestigia.test")
     return result, date.fromisoformat(recorded.DAY)

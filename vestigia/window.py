@@ -42,6 +42,7 @@ class Window(Adw.ApplicationWindow):
         menu.append("Export Day as GPX…", "app.export-gpx")
         menu.append("Preferences", "app.preferences")
         menu.append("Report a Problem…", "app.report-problem")
+        menu.append("What's New", "app.whats-new")
         menu.append(f"About {NAME}", "app.about")
         return menu
 
