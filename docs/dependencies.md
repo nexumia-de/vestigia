@@ -12,8 +12,8 @@ sources:
     resource: https://download.gnome.org/sources/libshumate/1.7/libshumate-1.7.1.tar.xz
     title: libshumate 1.7.1 tarball (COPYING, meson.build)
   - id: toolkit
-    resource: https://github.com/nexumia-de/phosh-toolkit/tree/v0.21.0
-    title: phosh-toolkit v0.21.0 (LICENSE, flatpak/libshumate.yml)
+    resource: https://github.com/nexumia-de/phosh-toolkit/tree/v0.22.0
+    title: phosh-toolkit v0.22.0 (LICENSE, flatpak/libshumate.yml)
 ---
 
 # Rules
@@ -29,7 +29,7 @@ installs no licence files.
 |---|---|---|---|---|
 | `protobuf-c` | 1.5.2 | BSD-2-Clause[^protobuf-c] | `LICENSE` → `/app/share/licenses/<app id>/protobuf-c/` | in phosh-toolkit (`flatpak/libshumate.yml`) |
 | `libshumate` | 1.7.1 | LGPL-2.1-or-later[^libshumate] | `COPYING` → `/app/share/licenses/<app id>/libshumate/` | in phosh-toolkit (`flatpak/libshumate.yml`) |
-| `phosh-toolkit` | tag `v0.21.0` (commit `f4227c0`) | GPL-3.0-or-later[^toolkit] (own code, same author) | `LICENSE` → `/app/share/licenses/<app id>/phosh-toolkit/` | git tag checker |
+| `phosh-toolkit` | tag `v0.22.0` (commit `9d6051d`) | GPL-3.0-or-later[^toolkit] (own code, same author) | `LICENSE` → `/app/share/licenses/<app id>/phosh-toolkit/` | git tag checker |
 
 protobuf-c is only there because libshumate needs it for vector tiles.
 Both come from the toolkit's shared module file
@@ -60,4 +60,4 @@ source ([Dawarich API](dawarich-api.md)).
 
 [^protobuf-c]: protobuf-c 1.5.2 tarball (LICENSE)
 [^libshumate]: libshumate 1.7.1 tarball (COPYING, meson.build)
-[^toolkit]: phosh-toolkit v0.21.0 (LICENSE, flatpak/libshumate.yml)
+[^toolkit]: phosh-toolkit v0.22.0 (LICENSE, flatpak/libshumate.yml)
