@@ -77,5 +77,5 @@ if [[ ! -f $schema ]]; then
   install -m 644 "$tmp/gpx.xsd" "$schema"
 fi
 PYTHONPATH=$toolkit/lib PHOSH_TOOLKIT_TEST_KEYRING=memory \
-  dbus-run-session -- xvfb-run -a "$python" -m pytest -v "$@"
+  "$toolkit/scripts/test-session.sh" "$python" -m pytest -v "$@"
 echo "check: passed."
