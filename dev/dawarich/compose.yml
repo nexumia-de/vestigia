@@ -1,7 +1,8 @@
 # Local Dawarich server for development and for recording API answers
 # (docs/dev-environment.md). Based on Dawarich's docker/docker-compose.yml
-# at 1.18.1, pinned by digest. Never expose it: it uses throw-away secrets
-# from .env, written by up.sh.
+# (as of 1.18.1); the images below are pinned by digest and updated by
+# Dependabot. Never expose it: it uses throw-away secrets from .env,
+# written by up.sh.
 name: vestigia-dawarich
 
 services:
@@ -14,14 +15,14 @@ services:
       retries: 20
 
   db:
-    image: postgis/postgis:18-3.7-alpine@sha256:a2472f8c7cc76e8cfbd2de0a77e7a206dc19298f841deb90938a7173d01bd579
+    image: postgis/postgis:18-3.7-alpine@sha256:c4a1cca6bb0bc00169f4956a5b67e89d209babb43fab1771c3a8dffdfc7155f8
     shm_size: 1G
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${DB_PASSWORD:?run up.sh}
       POSTGRES_DB: dawarich
     volumes:
-      - db:/var/lib/postgresql/data
+      - db:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d dawarich"]
       interval: 5s

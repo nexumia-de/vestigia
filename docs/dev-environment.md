@@ -60,18 +60,30 @@ settings (allowed domains).
 
 # Local Dawarich server
 
-`dev/dawarich/up.sh` starts Dawarich 1.18.1 with PostGIS and Redis
-(images pinned by digest in `dev/dawarich/compose.yml`, adapted from
-Dawarich's `docker/docker-compose.yml`), creates the account
+`dev/dawarich/up.sh` starts Dawarich with PostGIS and Redis in the
+versions `dev/dawarich/compose.yml` pins (by digest, updated by
+Dependabot; the file is adapted from Dawarich's
+`docker/docker-compose.yml`), creates the account
 `demo@vestigia.test` / `vestigia-demo-password` and prints its API key.
 The server listens on `127.0.0.1:3000` only. Secrets are random per
 checkout in `dev/dawarich/.env` (git-ignored); 2FA keys are set so
 two-factor login can be tested. Stop and wipe with
 `docker compose -f dev/dawarich/compose.yml down -v`.
 
-Works in the cloud container (checked 2026-10-27): the Docker daemon is
-not running there by default, `up.sh` starts it; the first start pulls
-about 1 GB of images and takes about two minutes.
+The server is usually newer than the recordings in
+`tests/data/dawarich/`, which stay at the oldest supported version
+([decision](decisions/minimum-server-version.md)); how the two compare is
+in [Dawarich API](dawarich-api.md#compared-with-1250).
+
+Works in the cloud container (checked 2026-10-27 with Dawarich 1.18.1,
+2026-12-22 with 1.25.0): the Docker daemon is not running there by
+default, `up.sh` starts it; the first start pulls about 1 GB of images
+and takes about two minutes.
+
+The PostgreSQL 18 image keeps its data in a subdirectory of
+`/var/lib/postgresql` and exits when a volume is mounted at
+`/var/lib/postgresql/data`, as `compose.yml` did until 2026-12-22. A
+volume from before then is not usable: wipe it with the command above.
 
 # Building and checking the app
 
