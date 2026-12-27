@@ -67,7 +67,7 @@
     <release version="0.5.0" date="2026-12-27">
       <description>
         <ul>
-          <li>After an update a message offers What's New, which lists what changed; it is also in the main menu.</li>
+          <li>What's New in the main menu lists what an update changed; after later updates with new features, a message offers it.</li>
           <li>The app no longer uses more and more memory while pages and dialogs are opened and closed.</li>
           <li>Opening and closing the window while tracking runs on no longer uses more and more memory.</li>
           <li>The app can no longer crash when it loads data in the background after a page was closed.</li>
