@@ -48,22 +48,34 @@
   <screenshots>
     <screenshot type="default">
       <caption>The tracks and visits of a day on the map</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.2/day-phone-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.5.0/day-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>The tracks and visits of a day on the map</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.2/day-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.5.0/day-desktop-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Distance, time moving and visits of the day</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.2/summary-phone-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.5.0/summary-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Distance, time moving and visits of the day</caption>
-      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.4.2/summary-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/vestigia/releases/download/v0.5.0/summary-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.5.0" date="2026-12-27">
+      <description>
+        <ul>
+          <li>After an update a message offers What's New, which lists what changed; it is also in the main menu.</li>
+          <li>The app no longer uses more and more memory while pages and dialogs are opened and closed.</li>
+          <li>Opening and closing the window while tracking runs on no longer uses more and more memory.</li>
+          <li>The app can no longer crash when it loads data in the background after a page was closed.</li>
+          <li>The app can no longer crash when it contacts the server after about a minute without a request.</li>
+          <li>The map no longer stays empty until you move it.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.2" date="2026-12-22">
       <description>
         <ul>
