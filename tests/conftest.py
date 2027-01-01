@@ -14,6 +14,11 @@ import pytest
 sys.path.append(str(Path(__file__).resolve().parents[2] / "phosh-toolkit" / "lib"))
 
 
+# Set inside the built Flatpak, where CI runs the tests a second time
+# (docs/dev-environment.md, "Tests in the shipped runtime").
+IN_FLATPAK = Path("/.flatpak-info").is_file()
+
+
 @pytest.fixture(autouse=True)
 def xdg(tmp_path, monkeypatch):
     for name in ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME"):

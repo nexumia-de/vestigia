@@ -3,6 +3,9 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import pytest
+from conftest import IN_FLATPAK
+
 import vestigia
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,6 +55,7 @@ def test_manifest_permissions_and_pinned_toolkit():
     assert "- toolkit/flatpak/libshumate.yml" in manifest
 
 
+@pytest.mark.skipif(IN_FLATPAK, reason="the GNOME runtime has no git")
 def test_toolkit_submodule_matches_the_manifest():
     """The shared Flatpak modules come from the submodule at the same
     commit as the phosh-toolkit module (toolkit docs/toolkit-usage.md)."""

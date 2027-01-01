@@ -19,7 +19,8 @@ from vestigia import secrets, settings  # noqa: E402
 from vestigia.account import Account  # noqa: E402
 from vestigia.api import recorded  # noqa: E402
 
-from ui import iterate, new_account, open_recorded_visit, visible_tag  # noqa: E402
+from ui import (  # noqa: E402
+    iterate, new_account, open_recorded_visit, shown_subtitle, visible_tag)
 
 pytestmark = pytest.mark.usefixtures("memory_keyring")
 
@@ -536,7 +537,7 @@ def test_setup_with_the_client_certificate(app, trust, mtls_server, pki):
     run_until(lambda: window.account.configured)
     assert window.account.certificate.saved
     assert window.account.email == "robin@example.org"
-    assert "Robin's phone" in page.certificate.row.get_subtitle()
+    assert "Robin's phone" in shown_subtitle(page.certificate.row)
     window.destroy()
 
 
@@ -567,7 +568,7 @@ def test_preferences_change_the_client_certificate(app, trust, mtls_server, pki)
     assert toasts[-1].get_title() == "Certificate removed"
     toasts[-1].emit("button-clicked")
     assert account.certificate.saved and account.http.certificate is not None
-    assert "Robin's phone" in group.row.get_subtitle()
+    assert "Robin's phone" in shown_subtitle(group.row)
     assert account.client().health() == "1.18.1"
     dialog.close()
     window.destroy()

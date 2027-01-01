@@ -3,7 +3,7 @@ type: Reference
 title: Bundled dependencies
 description: Every module the Flatpak bundles (protobuf-c, libshumate, phosh-toolkit's package) with pinned version, licence and licence files; everything else comes from the GNOME runtime.
 tags: [dependencies, licensing, flatpak]
-generated: { by: claude-code/2.1.358, at: 2027-01-01T15:10:00Z }
+generated: { by: claude-code/2.1.358, at: 2027-01-01T17:00:00Z }
 sources:
   - id: protobuf-c
     resource: https://github.com/protobuf-c/protobuf-c/releases/download/v1.5.2/protobuf-c-1.5.2.tar.gz
@@ -12,8 +12,8 @@ sources:
     resource: https://download.gnome.org/sources/libshumate/1.7/libshumate-1.7.1.tar.xz
     title: libshumate 1.7.1 tarball (COPYING, meson.build)
   - id: toolkit
-    resource: https://github.com/nexumia-de/phosh-toolkit/tree/v0.32.0
-    title: phosh-toolkit v0.32.0 (LICENSE, flatpak/libshumate.yml)
+    resource: https://github.com/nexumia-de/phosh-toolkit/tree/v0.33.0
+    title: phosh-toolkit v0.33.0 (LICENSE, flatpak/libshumate.yml)
 ---
 
 # Rules
@@ -29,7 +29,7 @@ installs no licence files.
 |---|---|---|---|---|
 | `protobuf-c` | 1.5.2 | BSD-2-Clause[^protobuf-c] | `LICENSE` → `/app/share/licenses/<app id>/protobuf-c/` | in phosh-toolkit (`flatpak/libshumate.yml`) |
 | `libshumate` | 1.7.1 | LGPL-2.1-or-later[^libshumate] | `COPYING` → `/app/share/licenses/<app id>/libshumate/` | in phosh-toolkit (`flatpak/libshumate.yml`) |
-| `phosh-toolkit` | tag `v0.32.0` (commit `f6b4e2d`) | GPL-3.0-or-later[^toolkit] (own code, same author) | `LICENSE` → `/app/share/licenses/<app id>/phosh-toolkit/` | git tag checker |
+| `phosh-toolkit` | tag `v0.33.0` (commit `6d8db82`) | GPL-3.0-or-later[^toolkit] (own code, same author) | `LICENSE` → `/app/share/licenses/<app id>/phosh-toolkit/` | git tag checker |
 
 protobuf-c is only there because libshumate needs it for vector tiles.
 Both come from the toolkit's shared module file
@@ -65,4 +65,4 @@ source ([Dawarich API](dawarich-api.md)).
 
 [^protobuf-c]: protobuf-c 1.5.2 tarball (LICENSE)
 [^libshumate]: libshumate 1.7.1 tarball (COPYING, meson.build)
-[^toolkit]: phosh-toolkit v0.32.0 (LICENSE, flatpak/libshumate.yml)
+[^toolkit]: phosh-toolkit v0.33.0 (LICENSE, flatpak/libshumate.yml)
