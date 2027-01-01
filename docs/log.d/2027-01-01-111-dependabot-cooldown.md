@@ -1,0 +1,1 @@
+* **Update**: `.github/dependabot.yml` lets new phosh-toolkit tags through without Dependabot's three-day wait, so the weekly run proposes the newest one for the reusable workflows; third-party actions keep the wait (#111). Why, and what is not verified yet: phosh-toolkit's [dependency updates](../../../phosh-toolkit/docs/dependency-updates.md#dependabots-waiting-time).
