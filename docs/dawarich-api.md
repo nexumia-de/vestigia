@@ -265,6 +265,9 @@ replaced: 1.18.1 stays the oldest supported version.
   `null`; `settings.speed_color_scale` (`users/me`) is a string where it
   was `null`. Vestigia reads neither.
 
+Repeated on 2027-01-01 against a fresh 1.26.6 server: the same statuses
+and the same differences from 1.18.1, nothing further.
+
 [^swagger]: Dawarich OpenAPI description (swagger/v1/swagger.yaml, 1.18.1, commit 60941b3)
 [^routes]: Dawarich routes (config/routes.rb, commit 60941b3)
 [^apictl]: Dawarich ApiController (app/controllers/api_controller.rb, commit 60941b3)
