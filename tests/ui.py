@@ -6,7 +6,7 @@ import weakref
 from collections import Counter
 from contextlib import contextmanager
 
-from gi.repository import GLib
+from gi.repository import GLib, Gtk
 from phosh_toolkit.testing import run_until
 
 from vestigia import secrets, settings
@@ -32,6 +32,21 @@ def iterate(times=20):
 def visible_tag(window):
     page = window.nav.get_visible_page()
     return page.get_tag() if page else None
+
+
+def shown_subtitle(row):
+    """The subtitle as the user reads it. row.get_subtitle() is the text in
+    libadwaita 1.5 and the markup ("Robin&apos;s") in 1.10."""
+    widgets = [row]
+    while widgets:
+        widget = widgets.pop()
+        if isinstance(widget, Gtk.Label) and widget.has_css_class("subtitle"):
+            return widget.get_text()
+        child = widget.get_first_child()
+        while child:
+            widgets.append(child)
+            child = child.get_next_sibling()
+    raise AssertionError("the row has no subtitle label")
 
 
 def open_recorded_visit(app):

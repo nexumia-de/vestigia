@@ -1,9 +1,9 @@
 ---
 type: Playbook
 title: Development environment
-description: Network hosts, the local Dawarich server for tests, and how tests work without a server.
+description: Network hosts, the local Dawarich server for tests, how tests work without a server, and the tests inside the shipped GNOME runtime.
 tags: [development, network, cloud, testing]
-generated: { by: claude-code/2.1.311, at: 2026-10-27T16:30:00Z }
+generated: { by: claude-code/2.1.358, at: 2027-01-01T17:00:00Z }
 ---
 
 # Required hosts
@@ -109,6 +109,34 @@ Shared description, also of what it does not cover:
 pytest started by hand uses the sibling checkout `../phosh-toolkit`
 (usually its `main`, not the pin) unless `PYTHONPATH` names another
 copy, and skips `tests/test_ui.py` without a display.
+
+## Tests in the shipped runtime
+
+`scripts/check.sh` tests on Ubuntu's GTK 4.14, libadwaita 1.5 and Python
+3.12; users get the GNOME 51 runtime. CI therefore runs the tests a second
+time inside the built Flatpak, on x86_64 and aarch64: `runtime-tests:
+require` in `.github/workflows/flatpak.yml`, and a failure fails *Flatpak
+OK*. By hand, with the app installed from a build of the same commit:
+
+```sh
+toolkit/scripts/test-in-runtime.sh de.nexumia.Vestigia
+```
+
+How it works: [tests in the shipped
+runtime](../../phosh-toolkit/docs/runtime-tests.md). What a test has to
+observe here:
+
+- `IN_FLATPAK` (`tests/conftest.py`) skips what needs something only the
+  host has: `git` (the submodule's pin) and the downloaded GPX schema.
+  On the host the same tests still fail when it is missing.
+- `row.get_subtitle()` is the shown text in libadwaita 1.5 and the markup
+  (`Robin&apos;s phone`) in 1.10. Compare text that may hold `'`, `&` or
+  `<` through `shown_subtitle()` (`tests/ui.py`).
+
+On 2027-01-01 in the cloud container (x86_64): 181 passed, 5 skipped. The
+host has no access to `download.gnome.org` there, so that app was built
+with the libshumate of the released 0.5.0 bundle (`base:` in a copy of
+the manifest); aarch64 was not tried there.
 
 Further checks, from 2026-11-16 in the cloud container:
 

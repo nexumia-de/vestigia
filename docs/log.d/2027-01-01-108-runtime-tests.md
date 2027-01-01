@@ -1,0 +1,2 @@
+* **Creation**: CI runs the tests a second time inside the built Flatpak, on the GTK, libadwaita and Python users get (`runtime-tests: require`, #108); two tests now compare the subtitle as shown, and four that need `git` or the downloaded GPX schema are skipped there. [Development environment](../dev-environment.md#tests-in-the-shipped-runtime).
+* **Update**: phosh-toolkit `v0.33.0` (`6d8db82`, was `v0.32.0`) in all five places; its `lib/` and `flatpak/` are unchanged. [Dependencies](../dependencies.md).

@@ -25,7 +25,7 @@ Change history is in [log.d](log.d/), one file per change; entries up to
 
 # Development
 
-* [Development environment](dev-environment.md) - Required hosts and how tests work without a server.
+* [Development environment](dev-environment.md) - Required hosts, how tests work without a server, and the tests inside the shipped GNOME runtime.
 * [Bundled dependencies](dependencies.md) - protobuf-c, libshumate and phosh-toolkit's package in the Flatpak, with licences and licence files.
 
 * [Owner checks](owner-checks.md) - What only the owner can do (phone, own server, secrets, other repositories), as one checklist.

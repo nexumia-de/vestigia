@@ -1,23 +1,32 @@
 """GPX export of the real recording, validated against the GPX 1.1
 schema with xmllint. The schema is downloaded, not committed (it carries
-no licence); scripts/check.sh fetches it when it is missing.
+no licence); scripts/check.sh fetches it when it is missing. Inside the
+Flatpak nobody fetches it: there its tests are skipped without it.
 """
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import pytest
+from conftest import IN_FLATPAK
 from gpx_fixes import fixes
 
 from vestigia.tracker import gpx
 
 SCHEMA = Path(__file__).parent / "data" / "gpx" / "gpx.xsd"
+# Only there: on the host a missing schema has to fail.
+needs_schema = pytest.mark.skipif(
+    IN_FLATPAK and not SCHEMA.is_file(),
+    reason="only scripts/check.sh on the host downloads the GPX schema")
 NS = {"g": gpx.GPX_NS, "v": gpx.EXT_NS}
 
 
+@needs_schema
 def test_schema_is_there():
     assert SCHEMA.is_file(), __doc__
 
 
+@needs_schema
 def test_valid_gpx_11(tmp_path):
     path = tmp_path / "day.gpx"
     path.write_bytes(gpx.write(fixes(), "2024-04-21"))
@@ -40,6 +49,7 @@ def test_content():
     assert sum(len(s) for s in segments) == len(items)
 
 
+@needs_schema
 def test_empty_is_valid(tmp_path):
     path = tmp_path / "empty.gpx"
     path.write_bytes(gpx.write([], "nothing"))
