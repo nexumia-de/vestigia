@@ -126,3 +126,7 @@ measurements. On the phone, with the nightly:
 - [ ] phosh-toolkit: give `Keyring` a public way to ask whether a
   secret only lives in memory (Vestigia reads `_memory` in
   `vestigia/secrets.py`); then switch Vestigia to it.
+
+# Required check "flatpak / Flatpak OK" (repository settings)
+
+- [ ] Re-import `.github/rulesets/main.json` (Settings → Rules → Rulesets → Import a ruleset, then delete the older ruleset for `main`), so `flatpak / Flatpak OK` replaces the three Flatpak job checks. (owner only: repository settings)
